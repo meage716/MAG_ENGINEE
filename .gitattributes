@@ -1,0 +1,14 @@
+# Butun dosyalar depoda bayt bayt oldugu gibi saklanir ve oyle cikarilir.
+# Satir sonu donusumu YOK: catalog.bat uretilen dosyalari (LF) bayt bayt
+# karsilastirir; Windows git varsayilani (autocrlf=true) onlari CRLF yapip
+# CI kontrolunu bozuyordu.
+* -text
+
+# Ikili icerik: metin farki gosterilmez.
+*.png binary
+*.wav binary
+*.ogg binary
+*.ppm binary
+*.exe binary
+*.aseprite binary
+*.ase binary

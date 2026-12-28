@@ -1,0 +1,4 @@
+MAG_QUEST 1
+extends|@quest.base
+id|0
+title|Kayıp belgeyi getir

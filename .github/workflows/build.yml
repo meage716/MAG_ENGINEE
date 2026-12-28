@@ -1,0 +1,151 @@
+# Her push ve pull request'te Windows'ta derler ve butun testleri calistirir.
+# build.bat testleri Debug ve Release olarak paralel yurutur (tools/test_run.c); biri basarisizsa is kirmizi olur.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Ayni dalda yeni push gelirse eski calisma iptal edilir; sonuc hep en son commit'e aittir.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Testler (Debug + Release)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Kaynagi al
+        uses: actions/checkout@v5
+
+      - name: Derleyici surumu
+        shell: cmd
+        run: |
+          call tools\compiler.bat
+          cl 2>&1 | findstr /C:"Version" & exit /b 0
+
+      - name: Derle ve butun testleri calistir
+        shell: cmd
+        run: call build.bat --no-run
+
+      # 23.3c: kaynak klasoru olmadan yalniz paket (oynatici + data) temiz klasorde 180 kare oynar; hata kanali bos olmali.
+      - name: Temiz klasorde paket denemesi
+        shell: cmd
+        run: |
+          set "MagPkg=%RUNNER_TEMP%\mag-paket"
+          if exist "%MagPkg%" rmdir /s /q "%MagPkg%"
+          mkdir "%MagPkg%"
+          xcopy data "%MagPkg%\data\" /E /I /Y >nul
+          copy /Y build_output\mag_player.exe "%MagPkg%\oyun.exe" >nul
+          pushd "%MagPkg%"
+          start "" /wait oyun.exe --smoke 180 --software
+          set "MagSmoke=%errorlevel%"
+          if exist smoke.txt type smoke.txt
+          if not "%MagSmoke%"=="0" exit /b %MagSmoke%
+          rem Editorun ayri pencerede oynatmasi: veri baska klasorden okunur.
+          mkdir "%RUNNER_TEMP%\mag-exe"
+          copy /Y oyun.exe "%RUNNER_TEMP%\mag-exe\oyun.exe" >nul
+          cd /d "%RUNNER_TEMP%\mag-exe"
+          start "" /wait oyun.exe --smoke 60 --software --project "%MagPkg%"
+          set "MagSmoke=%errorlevel%"
+          if exist smoke.txt type smoke.txt
+          popd
+          exit /b %MagSmoke%
+
+      - name: Test ve kontrol raporlarini sakla
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: build-raporlari
+          path: |
+            build/*.txt
+            build/jobs/*/*/out.txt
+            build/jobs/*/*/cl.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+  tools:
+    name: Editor ve araclar derleniyor mu
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kaynagi al
+        uses: actions/checkout@v5
+
+      - name: Editor
+        shell: cmd
+        run: call editor.bat --no-run
+
+      - name: Editorde C girisi (oyun DLL'i ve aninda yeniden yukleme)
+        shell: cmd
+        run: |
+          start "" /wait mag_editor.exe --check-dll
+          set "MagDll=%errorlevel%"
+          if exist build\editor-dll.txt type build\editor-dll.txt
+          if exist build\game\build.log type build\game\build.log
+          if not "%MagDll%"=="0" exit /b %MagDll%
+          start "" /wait mag_editor.exe --check-dll-new
+          set "MagDll=%errorlevel%"
+          if exist build\editor-dll-new.txt type build\editor-dll-new.txt
+          exit /b %MagDll%
+
+      - name: Sprite sayfasi duzenleyici (fareyle klip, sure, pivot, bolme)
+        shell: cmd
+        run: |
+          start "" /wait mag_editor.exe --check-sheet
+          if errorlevel 1 exit /b 1
+          start "" /wait mag_editor.exe --check-aseprite
+          if errorlevel 1 exit /b 1
+          start "" /wait mag_editor.exe --check-dialogue
+          if errorlevel 1 exit /b 1
+          start "" /wait mag_editor.exe --check-scene
+          if errorlevel 1 exit /b 1
+          start "" /wait mag_editor.exe --check-present
+          if errorlevel 1 exit /b 1
+          start "" /wait mag_editor.exe --check-storyboard
+          set "MagStory=%errorlevel%"
+          if exist build\editor-storyboard.txt type build\editor-storyboard.txt
+          if not "%MagStory%"=="0" exit /b %MagStory%
+          start "" /wait mag_editor.exe --check-font
+          set "MagFont=%errorlevel%"
+          if exist build\editor-font.txt type build\editor-font.txt
+          if not "%MagFont%"=="0" exit /b %MagFont%
+          start "" /wait mag_editor.exe --check-language
+          set "MagLang=%errorlevel%"
+          if exist build\editor-language.txt type build\editor-language.txt
+          if not "%MagLang%"=="0" exit /b %MagLang%
+          start "" /wait mag_editor.exe --check-screen
+          set "MagScreen=%errorlevel%"
+          if exist build\editor-screen.txt type build\editor-screen.txt
+          if not "%MagScreen%"=="0" exit /b %MagScreen%
+          start "" /wait mag_editor.exe --check-ready
+          set "MagReady=%errorlevel%"
+          if exist build\editor-ready.txt type build\editor-ready.txt
+          if not "%MagReady%"=="0" exit /b %MagReady%
+          start "" /wait mag_editor.exe --check-template
+          set "MagTemplate=%errorlevel%"
+          if exist build\editor-template.txt type build\editor-template.txt
+          if not "%MagTemplate%"=="0" exit /b %MagTemplate%
+          start "" /wait mag_editor.exe --check-kit
+          set "MagKit=%errorlevel%"
+          if exist build\editor-kit.txt type build\editor-kit.txt
+          if not "%MagKit%"=="0" exit /b %MagKit%
+          start "" /wait mag_editor.exe --check-metrics
+          set "MagMetrics=%errorlevel%"
+          if exist build\editor-metrics.txt type build\editor-metrics.txt
+          exit /b %MagMetrics%
+
+      - name: Kontrol araclari (yalniz derleme)
+        shell: cmd
+        run: |
+          call tools\compiler.bat
+          if not exist build mkdir build
+          for %%T in (story_check ui_probe media_probe) do (
+            echo [ARAC] %%T
+            cl /nologo /std:c17 /utf-8 /W4 /WX /O2 tools\%%T.c /Fo:build\ci_%%T.obj /Fe:build\ci_%%T.exe /link /incremental:no ole32.lib windowscodecs.lib
+            if errorlevel 1 exit /b 1
+          )

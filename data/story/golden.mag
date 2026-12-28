@@ -1,0 +1,16 @@
+MAG_SCENARIO 1
+# Açık fixture: komutlar mevcut başlangıç durumunun kopyasında yürür.
+always|value|1|le|10
+talk|0
+choose|accept
+close
+give|0|1
+talk|0
+choose|deliver
+expect|quest|0|eq|2
+expect|item|0|eq|0
+expect|value|1|eq|10
+close
+talk|0
+blocked|deliver
+choose|leave

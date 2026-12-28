@@ -1,0 +1,18 @@
+MAG_LAYOUT 1
+title MAG / OFIS
+walls
+position 0 0
+# room width height backgroundRGB playerX playerY
+room 2400 1200 222B32 180 320
+# prop stableName x y width collisionDepth colorRGB
+prop desk 430 330 180 50 D9E2EF
+prop cabinet 840 250 90 40 D9E2EF
+prop cart 650 850 70 30 D9E2EF
+sprite desk @image.desk
+sprite cabinet @image.cabinet
+set cart speed 180
+# Olaylar: fonksiyonlar oyun kodunda EVENT(Ad) ile yazilir.
+on desk use ReadDesk
+on cabinet use OpenCabinet
+door right 600 @room.hall use ExitDoor
+area service_zone 350 800 220 160 enter CartGo exit CartBack

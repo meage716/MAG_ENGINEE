@@ -1,0 +1,10 @@
+MAG_SETTINGS 1
+# Ortak oyun ayarlari. Renkler alti haneli RGB.
+player_scale 1
+walk_speed 180
+run_speed 300
+ui_accent BFA77A
+room_fade 0.2
+hit_feel balanced
+hit_camera true
+aim_mouse true

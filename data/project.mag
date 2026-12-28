@@ -1,0 +1,54 @@
+MAG_PROJECT 1
+# Kimlikler kalici: dosya tasindiginda yalniz sagdaki yolu degistir.
+# Her kayit bir sabit uretir (src/game/content.h ve .magc): room.office -> ROOM_OFFICE.
+# Sabitler ayni turdeki siradir; yeni kaydi sona ekle ki kayit dosyalari bozulmasin.
+settings settings.game settings/game.mag
+settings settings.calm settings/calm.mag
+room room.office rooms/office.mag
+room room.hall rooms/hall.mag
+room room.arena rooms/arena.mag
+item item.office_key items/office_key.mag
+item item.battery items/battery.mag
+item item.note items/note.mag
+animation anim.hero animations/hero.animag
+animation anim.enemy animations/enemy.animag
+image image.hero sprites/hero_animag.png
+image image.enemy sprites/enemy_animag.png
+image image.desk sprites/desk.png
+image image.cabinet sprites/cabinet.png
+image icon.key icons/key.png
+image icon.battery icons/battery.png
+image icon.note icons/note.png
+
+character character.guard story/guard.mag
+quest quest.base story/quest_base.mag
+quest quest.document story/quest.mag
+dialogue dialogue.guard story/guard_talk.mag
+script script.narrative story/demo.magc
+scenario scenario.delivery story/golden.mag
+
+animation anim.media animations/media.animag
+sound sound.step audio/step.wav
+sound sound.swish audio/swish.wav
+sound sound.impact audio/impact.wav
+sound sound.room audio/room.wav
+action action.swing actions/swing.mag
+
+script ui.editor_panel ui/editor_panel.magc
+script script.main main.magc
+
+# Oyun durumu: Get/Set/Add(GAME, AD) ve Once(AD). flag 0/1 tutar, value tam sayi.
+flag got_key
+flag door_open
+flag boss_done
+value service_code
+value service_pulses
+
+# Spawn(x, y, TEMPLATE_*) ve oda verisindeki spawn satirlari.
+template template.guard templates/guard.mag
+template template.boss templates/boss.mag
+
+# Mini oyunlar: oda verisinde "mini nesne @mini.id done Olay".
+mini mini.safe minis/safe.mag
+mini mini.papers minis/papers.mag
+mini mini.mechanism minis/mechanism.mag

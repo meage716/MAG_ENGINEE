@@ -1,0 +1,10 @@
+MAG_LAYOUT 1
+title MAG / ANTRENMAN
+walls
+position 2400 1200
+room 1800 1200 292D32 880 120
+prop obstacle 840 450 80 80 D9E2EF
+door top 900 @room.hall
+spawn guard 580 500 @template.guard
+spawn boss 1120 650 @template.boss
+on boss death BossDown

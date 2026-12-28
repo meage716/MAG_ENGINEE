@@ -1,0 +1,15 @@
+MAG_LAYOUT 1
+title MAG / KORIDOR
+walls
+position 2400 0
+room 1800 1200 30332F 220 560
+prop safe 700 400 90 40 D9E2EF
+prop papers 950 580 180 50 D9E2EF
+prop mechanism 1200 400 90 40 D9E2EF
+sprite papers @image.desk
+# Kullanim olayi baglanmayan kapi kendiliginden gecer.
+door left 600 @room.office
+door bottom 900 @room.arena
+mini safe @mini.safe done MiniReward
+mini papers @mini.papers done MiniReward
+mini mechanism @mini.mechanism done MiniReward

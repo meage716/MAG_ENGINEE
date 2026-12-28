@@ -1,0 +1,21 @@
+// Tek oyun davranışı dosyası. Tanımlar .animag/.mag içinde.
+object target;
+void Start() {
+    RoomSize(1200,800); RoomWalls(); Player(200,240); Follow(CAMERA, PLAYER, 0);
+    PlayerAnimation("@anim.media"); Set(PLAYER, MAX_HEALTH, 100); Set(PLAYER, WEAPON, WEAPON_SWORD); HitFeel(HIT_BALANCED);
+    target=Enemy(360,250); Set(target, MAX_HEALTH, 500); Set(target, SPEED, 0);
+    EnemyAnimation(target,"@anim.enemy");
+    Volume(AUDIO_AMBIENCE,25); Ambience(SOUND_ROOM); DebugView(VIEW_ACTION);
+}
+void Game() {
+    UIHint("WASD yürü  SOL TIK eylem  E klip  3 ses azalt  4 ses aç");
+    PlayerControl();
+    if(Pressed(KEY_MOUSE_LEFT)) { Play(PLAYER,ACTION_SWING); }
+    if(AnimationEvent(0)) { Sound(SOUND_STEP); }
+    if(ActionEvent(0)) { Add(GAME,512,1); }
+    if(Pressed(KEY_E)) { PlayClip(CLIP_DODGE); QueueClip(CLIP_IDLE); UISound(SOUND_IMPACT); }
+    if(Pressed(KEY_3)) { FadeAudio(AUDIO_AMBIENCE,0,1000); }
+    if(Pressed(KEY_4)) { FadeAudio(AUDIO_AMBIENCE,25,1000); }
+    if(ActionActive()) { UIText("Ses ve vuruş aynı kare çizelgesinde."); }
+    else { UIText("Hedefe dön; yaklaş ve sol tıkla."); }
+}

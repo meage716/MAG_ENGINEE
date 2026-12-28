@@ -1,0 +1,6 @@
+MAG_SETTINGS 1
+# Yalniz farklari yaz. Yollar data/ kokune gore okunur.
+extends @settings.game
+hit_feel soft
+hit_camera false
+ui_accent 81B8B0

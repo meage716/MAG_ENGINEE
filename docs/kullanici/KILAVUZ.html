@@ -1,0 +1,424 @@
+<!doctype html>
+<!-- kaynak KILAVUZ.md B8CC068E; tools/make_guide_html.py uretir, elle degistirme -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAG Engine kullanım kılavuzu</title><style>
+:root{--bg:#fbfaf7;--ink:#24211c;--dim:#6d675c;--line:#e2ddd2;--soft:#f1ede4;--accent:#8a6420;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#191817;--ink:#e6e2da;--dim:#a19b8f;--line:#35322d;--soft:#24221f;--accent:#d8ad62}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:290px minmax(0,1fr)}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:1.5rem 1.25rem;border-right:1px solid var(--line);font-size:14.5px;line-height:1.4}
+nav a{display:block;padding:.28rem 0;color:var(--dim);text-decoration:none}nav a:hover{color:var(--accent)}
+nav a.h3{padding-left:1rem;font-size:13.5px}nav b{display:block;margin-bottom:.75rem;font-size:15px}
+nav .other{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
+main{max-width:860px;padding:2.5rem 2.5rem 6rem}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 1rem}h2{font-size:1.55rem;margin:3rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+h3{font-size:1.2rem;margin:2.2rem 0 .6rem}p{margin:.8rem 0}a{color:var(--accent)}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:1.2rem 0}
+code{font:.88em Consolas,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:1rem;border-radius:6px;overflow:auto;line-height:1.5}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95em}th,td{text-align:left;vertical-align:top;padding:.5rem .75rem;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600}
+blockquote{margin:1rem 0;padding:.1rem 1rem;background:var(--soft);border-radius:6px}li{margin:.3rem 0}li input{margin-right:.5rem}li:has(>input){list-style:none;margin-left:-1.4rem}hr{display:none}
+@media(max-width:900px){body{display:block}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}main{padding:1.5rem 1.1rem 4rem}table{display:block;overflow-x:auto}}
+@media print{nav{display:none}body{display:block}main{max-width:none}}
+</style></head>
+<body><nav><b>MAG Engine kullanım kılavuzu</b><a class="h2" href="#1-kurulum">1. Kurulum</a>
+<a class="h2" href="#2-ekranı-tanı">2. Ekranı tanı</a>
+<a class="h2" href="#3-sözcükler">3. Sözcükler</a>
+<a class="h2" href="#4-ilk-oyun-kayıp-anahtar">4. İlk oyun: Kayıp Anahtar</a>
+<a class="h3" href="#41-projeyi-aç">4.1 Projeyi aç</a>
+<a class="h3" href="#42-oda-nermin-teyzenin-evi">4.2 Oda: Nermin Teyze'nin evi</a>
+<a class="h3" href="#43-kahraman">4.3 Kahraman</a>
+<a class="h3" href="#44-karakter-ve-yüzleri">4.4 Karakter ve yüzleri</a>
+<a class="h3" href="#45-konuşma-ve-görev">4.5 Konuşma ve görev</a>
+<a class="h3" href="#46-nermin-konuşsun-dolapta-anahtar-olsun">4.6 Nermin konuşsun, dolapta anahtar olsun</a>
+<a class="h3" href="#47-kilitli-kapı-ve-bahçe">4.7 Kilitli kapı ve bahçe</a>
+<a class="h3" href="#48-ses">4.8 Ses</a>
+<a class="h3" href="#49-menüler">4.9 Menüler</a>
+<a class="h3" href="#410-açılış-ve-son">4.10 Açılış ve son</a>
+<a class="h3" href="#411-oyna">4.11 Oyna</a>
+<a class="h3" href="#412-botlar-da-oynasın">4.12 Botlar da oynasın</a>
+<a class="h3" href="#413-arkadaşına-ver">4.13 Arkadaşına ver</a>
+<a class="h2" href="#5-nasıl-yaparım">5. Nasıl yaparım?</a>
+<a class="h3" href="#odalar-ve-dünya">Odalar ve dünya</a>
+<a class="h3" href="#nesneler">Nesneler</a>
+<a class="h3" href="#kurallar-kodsuz">Kurallar (kodsuz)</a>
+<a class="h3" href="#konuşma-ve-hikâye">Konuşma ve hikâye</a>
+<a class="h3" href="#karakter-ve-dövüş">Karakter ve dövüş</a>
+<a class="h3" href="#ses-ve-görünüm">Ses ve görünüm</a>
+<a class="h3" href="#arayüz">Arayüz</a>
+<a class="h2" href="#6-hikâye-ve-korku-tarifleri">6. Hikâye ve korku tarifleri</a>
+<a class="h3" href="#oyuncunun-rahatlığı">Oyuncunun rahatlığı</a>
+<a class="h2" href="#7-kod-ne-zaman-gerekir">7. Kod ne zaman gerekir</a>
+<a class="h2" href="#8-denemek-düzeltmek-yayınlamak">8. Denemek, düzeltmek, yayınlamak</a>
+<a class="h2" href="#9-ekip-olarak-çalışmak">9. Ekip olarak çalışmak</a>
+<a class="h2" href="#10-sorun-giderme">10. Sorun giderme</a>
+<a class="h2" href="#11-kısayollar">11. Kısayollar</a>
+<a class="h2" href="#12-sınırlar-ve-motorun-yapmadıkları">12. Sınırlar ve motorun yapmadıkları</a>
+<div class="other"><a href="README.html">MAG Engine: bütün özellikler</a><a href="../reference/index.html">Fonksiyon listesi</a></div></nav>
+<main><h1 id="mag-engine-kullanım-kılavuzu">MAG Engine kullanım kılavuzu</h1>
+<p>Bu kılavuz motoru hiç bilmeyen biri içindir. Önce ekranı tanırsın, sonra baştan sona küçük bir oyun kurarsın, sonra da yapmak istediğin şeyi tablolardan bulursun.</p>
+<ul><li><strong>Hemen başlamak istiyorsan:</strong> <a href="#1-kurulum">Kurulum</a> ve <a href="#4-ilk-oyun-kayıp-anahtar">İlk oyun: Kayıp Anahtar</a>. Oyun kodsuz kurulur, yaklaşık bir akşam sürer.</li>
+<li><strong>Bir şeyi nasıl yapacağını arıyorsan:</strong> <a href="#5-nasıl-yaparım">Nasıl yaparım?</a> ve <a href="#6-hikâye-ve-korku-tarifleri">Hikâye ve korku tarifleri</a>.</li>
+<li><strong>Bir şey çalışmıyorsa:</strong> <a href="#10-sorun-giderme">Sorun giderme</a>.</li>
+<li><strong>Bir ayarın bütün ayrıntısı:</strong> <a href="README.html">README.md</a>. Bu kılavuz işi anlatır, README her düğmeyi ve her dosya satırını anlatır.</li></ul>
+<h2 id="1-kurulum">1. Kurulum</h2>
+<p><strong>Gerekenler:</strong> Windows 10 ya da 11 ve Visual Studio'nun <strong>C++ ile masaüstü geliştirme</strong> bileşeni (editörü derlemek için). Oyununu oynayacak kişide bunların hiçbiri gerekmez.</p>
+<p>Editörü aç:</p>
+<pre><code>.\editor.bat</code></pre>
+<p>İlk açılış bir iki dakika sürer, çünkü editör senin bilgisayarında derlenir. Editör açıldıktan sonra siyah pencere yarım dakika daha çalışır: paketlemede kullanılan oynatıcıyı hazırlar. Kendiliğinden kapanır.</p>
+<blockquote><p>PowerShell'de baştaki <code>.\</code> şarttır.</p></blockquote>
+<p>Motorun kendi örnek oyununu açmak istersen <strong>Proje aç…</strong> ile motor klasörünü seç. Editör örneğin bir kopyasını (<code>games/demo</code>) açar; orada her şeyi bozabilirsin.</p>
+<h2 id="2-ekranı-tanı">2. Ekranı tanı</h2>
+<img src="resim/01-baslangic.png" alt="Başlangıç ekranı" loading="lazy">
+<p>Başlangıç ekranında bir proje açarsın, sonra <strong>rolünü</strong> seçersin. Rol, o işin ekranıdır; tek başına çalışıyorsan hepsi sensin. Rolü istediğin an üstten değiştirirsin, hiçbir şey kaybolmaz.</p>
+<table><thead><tr><th>Rol</th><th>Burada ne yapılır</th></tr></thead><tbody><tr><td><strong>Seviye Tasarımcısı</strong></td><td>Odalar, eşyalar, duvarlar, kapılar, ışık, düşmanlar, kodsuz kurallar</td></tr>
+<tr><td><strong>Animatör</strong></td><td>Çizilmiş animasyonları oyuna almak, vuruşlar, kare sesleri</td></tr>
+<tr><td><strong>Senarist</strong></td><td>Konuşmalar, görevler, karakterler, belgeler, çeviri</td></tr>
+<tr><td><strong>Sinematik</strong></td><td>Ara sahneler: kamera, katman, alt yazı, ses</td></tr>
+<tr><td><strong>Ses</strong></td><td>Müzik, ortam sesi, adım sesleri</td></tr>
+<tr><td><strong>UI/UX</strong></td><td>Menüler, göstergeler, yazı tipleri</td></tr>
+<tr><td><strong>Yazılımcı</strong></td><td>Oyun kodu ve hata ayıklama</td></tr>
+<tr><td><strong>Test</strong></td><td>Oyunu botlara oynatmak, bulunan hatalar</td></tr></tbody></table>
+<p>Her rol ekranının düzeni aynıdır:</p>
+<img src="resim/02-oda.png" alt="Oda ekranı" loading="lazy">
+<ul><li><strong>Sol, Varlıklar:</strong> projenin içeriği. Çift tık açar, sağ tık yeniden adlandırır, çoğaltır, siler ve nerede kullanıldığını gösterir.</li>
+<li><strong>Orta:</strong> çalışma alanın.</li>
+<li><strong>Sağ, canlı önizleme:</strong> oyunun kendisi. Bir şeyi değiştirdiğin an burada görürsün. Önizlemeye tıklarsan klavye oyuna geçer, yürüyebilir ve oyunun sesini duyarsın (hoparlör düğmesi sesi kapatır).</li>
+<li><strong>Alt:</strong> sorunlar. "Sorun yok" yazıyorsa her şey yerindedir.</li>
+<li><strong>Üst:</strong> proje menüsü, rol, arama (<strong>Ctrl+P</strong>), notlar, geri al, kaydet, <strong>Oyna</strong> (<strong>F5</strong>).</li></ul>
+<p>Beş alışkanlık işini çok kolaylaştırır:</p>
+<ol><li><strong>Sağ tıkla.</strong> Neredeyse her şeyin üstünde, onunla yapılabilecek işlerin listesi çıkar.</li>
+<li><strong>Dosyayı bırak.</strong> Resim, ses, Aseprite dosyası: Windows klasöründen tutup ekrana bırak, içeri alınır.</li>
+<li><strong>Korkma, geri al.</strong> <strong>Ctrl+Z</strong> oda, konuşma, ekran, dosya, hepsini geri alır. Ayrıca proje kendiliğinden yedeklenir (<strong>⋯ → Yedekler…</strong>).</li>
+<li><strong>Ctrl+P ile ara.</strong> Adını hatırladığın her şeyi bulur ve kendi ekranında açar.</li>
+<li><strong>F1'e bas.</strong> Bulunduğun ekranın kısayolları çıkar. Bu kılavuz da editörden açılır: <strong>⋯ → Kullanım kılavuzu</strong>.</li></ol>
+<h2 id="3-sözcükler">3. Sözcükler</h2>
+<table><thead><tr><th>Sözcük</th><th>Anlamı</th></tr></thead><tbody><tr><td><strong>Oda</strong></td><td>Oyuncunun içinde yürüdüğü yer: ev, sokak, bahçe</td></tr>
+<tr><td><strong>Nesne</strong></td><td>Odada duran bir şey: dolap, masa, kişi</td></tr>
+<tr><td><strong>Alan</strong></td><td>Odada görünmeyen bir bölge; girince ya da çıkınca bir şey olur</td></tr>
+<tr><td><strong>Kapı</strong></td><td>İki odayı bağlar</td></tr>
+<tr><td><strong>Eşya</strong></td><td>Oyuncunun çantasına giren şey</td></tr>
+<tr><td><strong>Şablon</strong></td><td>Bir düşmanın ya da nesnenin kalıbı: bir kez yaparsın, istediğin kadar koyarsın</td></tr>
+<tr><td><strong>Bayrak (olay)</strong></td><td>"Oldu / olmadı" bilgisi: <em>anahtarı arıyor</em></td></tr>
+<tr><td><strong>Değer (sayı)</strong></td><td>Sayılan bilgi: <em>güven 7</em></td></tr>
+<tr><td><strong>Kart</strong></td><td>Konuşmadaki bir söz ya da seçim</td></tr>
+<tr><td><strong>Kural</strong></td><td>"Şu olunca, eğer şöyleyse, şunu yap"</td></tr>
+<tr><td><strong>Sinematik (ara sahne)</strong></td><td>Kendiliğinden oynayan sahne</td></tr>
+<tr><td><strong>Ekran</strong></td><td>Menü, çanta, gösterge gibi arayüz</td></tr>
+<tr><td><strong>Bot</strong></td><td>Oyununu senin yerine oynayan deneme oyuncusu</td></tr></tbody></table>
+<h2 id="4-ilk-oyun-kayıp-anahtar">4. İlk oyun: Kayıp Anahtar</h2>
+<p>Kuracağın oyun: Nermin Teyze bahçe kapısının anahtarını kaybetmiş. Oyuncu onunla konuşur, dolapta anahtarı bulur, geri verir, bahçeye çıkar ve oyun biter. İki oda, bir karakter, seçenekli konuşma, görev, kilitli kapı, ses, menü ve iki ara sahne var. Hiç kod yazmayacaksın.</p>
+<p>Resimler, sesler ve karakter hazır: motor klasöründe <strong><code>examples/kilavuz</code></strong>. Windows'ta bu klasörü açık tut.</p>
+<blockquote><p>Bu bölümdeki her adım, motorun testinde gerçek tıklamalarla yapılır (<code>tests/guide_tests.c</code>). Ekran görüntüleri de oradan gelir. Bir adım çalışmıyorsa sorun sende değildir, bildir.</p></blockquote>
+<h3 id="41-projeyi-aç">4.1 Projeyi aç</h3>
+<ol><li>Başlangıç ekranında <strong>Yeni proje…</strong></li>
+<li>Boş bir klasör seç ve adını <code>Kayıp Anahtar</code> koy. Klasörün adı oyunun adı olur.</li></ol>
+<p>Editör iki odalı, içinde yürünen bir oyun kurar. Sağdaki önizlemeye tıkla ve <strong>W A S D</strong> ile yürü; <strong>Shift</strong> koşturur. Mavi kutu oyuncudur, birazdan yerine karakter gelecek.</p>
+<h3 id="42-oda-nermin-teyzenin-evi">4.2 Oda: Nermin Teyze'nin evi</h3>
+<p><strong>Seviye Tasarımcısı</strong> rolünü seç, soldan <strong>Başlangıç</strong> odasına tıkla, üstten <strong>Nesneler</strong> sekmesini aç. Hiçbir nesne seçili değilken sağ panel odanın kendisini gösterir.</p>
+<ol><li><strong>Başlık:</strong> <code>Nermin Teyze'nin evi</code></li>
+<li><strong>Genişlik</strong> <code>1120</code>, <strong>Yükseklik</strong> <code>672</code>. Görünüm odaya kendiliğinden sığar.</li>
+<li><strong>Duvar</strong> bölümünde <strong>Stardew gibi</strong> düğmesi: üst duvarın yüzü görünür, oda derinlik kazanır.</li>
+<li><strong>Zemin rengi:</strong> <code>5B4636</code></li></ol>
+<p>Şimdi <code>examples/kilavuz</code> klasöründen <code>dolap.png</code>, <code>masa.png</code>, <code>saksi.png</code> ve <code>nermin.png</code> dosyalarını sırayla odaya bırak. Her biri bıraktığın yerde bir nesne olur.</p>
+<img src="resim/03-esyalar.png" alt="Eşyalar yerleşti" loading="lazy">
+<ul><li>Nesneyi <strong>sürükle:</strong> taşınır. <strong>Sağ üst köşesindeki sarı nokta:</strong> büyütür, küçültür.</li>
+<li>Nesnenin altındaki küçük kutu <strong>ayak izidir</strong>: oyuncu oraya basamaz, ama arkasından geçebilir. 2.5D görünüm buradan gelir; önde olan arkadakini örter, bunu sen ayarlamazsın.</li></ul>
+<h3 id="43-kahraman">4.3 Kahraman</h3>
+<p><strong>Animatör</strong> rolüne geç ve <code>kahraman.aseprite</code> dosyasını ekrana bırak. Motor dosyadaki etiketleri okur: <em>Bekle</em> ve <em>Yürü</em> klipleri dört yönüyle gelir.</p>
+<img src="resim/04-kahraman.png" alt="Kahraman" loading="lazy">
+<p>Sağ panelde <strong>Oyuncunun animasyonu yap</strong> düğmesine bas. Önizlemede artık mavi kutu yerine kahraman yürür.</p>
+<blockquote><p>Elinde Aseprite dosyası yoksa tek bir PNG de olur: durduğu resmi bırak, tek kareli karakter olur. Yönleri ayrı resimlerse adlarına yön yaz (<code>kahraman_on.png</code>, <code>kahraman_sol.png</code>) ve hepsini birlikte bırak.</p></blockquote>
+<h3 id="44-karakter-ve-yüzleri">4.4 Karakter ve yüzleri</h3>
+<p><strong>Senarist</strong> rolüne geç, üstten <strong>Karakterler</strong> sekmesi.</p>
+<ol><li><strong>+ Yeni karakter</strong>, adı <code>Nermin Teyze</code>. Adları istediğin gibi, Türkçe harflerle yazarsın.</li>
+<li><code>nermin_normal.png</code> ve <code>nermin_mutlu.png</code> dosyalarını birlikte ekrana bırak. İki <strong>duygu</strong> oluşur: <em>normal</em> ve <em>mutlu</em>. Duygunun adını dosyanın adından alır.</li></ol>
+<img src="resim/05-karakter.png" alt="Karakter ve portreler" loading="lazy">
+<h3 id="45-konuşma-ve-görev">4.5 Konuşma ve görev</h3>
+<p><strong>Diyaloglar</strong> sekmesi, <strong>+ Yeni diyalog</strong>. Tuvalde bir kart belirir; tıkla, sağ panelde düzenle.</p>
+<ol><li><strong>Metin:</strong> <code>Bahçe kapısının anahtarını kaybettim. Yardım eder misin?</code></li>
+<li>İki kez <strong>+ Seçenek (oyuncu seçer)</strong>. Yazıları: <code>Tabii, ararım.</code> ve <code>Anahtarı buldum!</code></li>
+<li>İlk seçeneğin <strong>Koşul ve etki</strong> satırını aç:<ul><li><strong>+ Etki</strong> bas. Yeni bir olay adı sorar: <code>Anahtarı arıyor</code>. Bu bir bayraktır, oyuncunun aramaya başladığını hatırlar.</li>
+<li>Yine <strong>+ Etki</strong>, türünü <strong>Görev başlat</strong> yap, yeni görevin adı: <code>Kayıp anahtar</code>.</li>
+<li><strong>Bir kez</strong> aç.</li></ul></li>
+<li>İkinci seçeneğin <strong>Koşul ve etki</strong> satırını aç:<ul><li><strong>+ Koşul</strong>, türü <strong>Eşya</strong>, yeni eşyanın adı: <code>Bahçe anahtarı</code>. Oyuncuda anahtar yoksa bu seçenek seçilemez.</li>
+<li><strong>+ Etki</strong>, türü <strong>Görev ilerlet</strong>. Görevin tek adımı olduğu için ilerletmek onu bitirir.</li>
+<li><strong>Bir kez</strong> aç.</li></ul></li>
+<li>İkinci seçeneğin <strong>Gider</strong> listesinden <strong>+ Yeni konuşma kartı</strong> seç. Yeni kart bağlanmış olarak gelir: <code>Çok teşekkür ederim! Bahçe artık senin.</code> ve <strong>Duygu:</strong> <em>mutlu</em>.</li></ol>
+<img src="resim/06-konusma.png" alt="Konuşma tuvali" loading="lazy">
+<p>Sağ panelin üstündeki <strong>Buradan oynat (önizlemede)</strong> konuşmayı önizlemede hemen açar. Aşağıda iki sorun yazdığına dikkat et: <em>"Anahtarı buldum!" seçeneği hiç seçilemez, çünkü "Bahçe anahtarı" eşyasını veren yer yok.</em> Motor haklı, anahtarı henüz bir yere koymadın. Sıradaki adımda kendiliğinden kaybolacak.</p>
+<h3 id="46-nermin-konuşsun-dolapta-anahtar-olsun">4.6 Nermin konuşsun, dolapta anahtar olsun</h3>
+<p><strong>Seviye Tasarımcısı → Nesneler</strong>. Nermin Teyze'ye tıkla, sağ panelde <strong>Konuşma</strong> listesinden konuşmanı seç. Artık oyunda yanına gelip <strong>E</strong>'ye basınca konuşur.</p>
+<p>Dolap için bir <strong>kural</strong> gerekiyor. Üstten <strong>Olaylar</strong> sekmesi:</p>
+<ol><li><strong>+ Yeni kural: ne zaman?</strong> listesinden <strong>dolap · kullanılınca</strong>.</li>
+<li><strong>Eğer</strong> bölümünde <strong>+ Koşul</strong> iki kez: birincisi <strong>Yalnız bir kez</strong>, ikincisi <strong>Bayrak açık</strong> ve <code>anahtari_ariyor</code>.</li>
+<li><strong>O zaman</strong> bölümünde ilk eylemi <strong>Eşya ver</strong> yap: <code>Bahçe anahtarı</code>, 1 adet.</li>
+<li><strong>+ Eylem</strong>, <strong>Söyle:</strong> <code>Dolabın arkasında bir anahtar buldun.</code></li></ol>
+<img src="resim/08-kural.png" alt="Dolabın kuralı" loading="lazy">
+<p>Kuralın altında motorun yazdığı kod görünür. Okuman gerekmez; merak edersen oyun dilini böyle öğrenirsin.</p>
+<h3 id="47-kilitli-kapı-ve-bahçe">4.7 Kilitli kapı ve bahçe</h3>
+<p><strong>Nesneler</strong> sekmesine dön, sağ duvardaki kapıya tıkla. <strong>Kilit (anahtar eşya)</strong> listesinden <strong>Bahçe anahtarı</strong>'nı seç. Bitti: anahtarı olmayan geçemez.</p>
+<img src="resim/09-kapi.png" alt="Kapının kilidi" loading="lazy">
+<p><strong>Götürdüğü odayı aç</strong> seni ikinci odaya götürür. Orayı bahçe yap:</p>
+<ol><li><strong>Başlık</strong> <code>Bahçe</code>, duvarlar <strong>Sade</strong>, <strong>Zemin rengi</strong> <code>3F5B3A</code>.</li>
+<li><code>agac.png</code> dosyasını iki kez bırak. İkinci seferde resim yeniden alınmaz, aynısı kullanılır.</li></ol>
+<img src="resim/10-bahce.png" alt="Bahçe" loading="lazy">
+<h3 id="48-ses">4.8 Ses</h3>
+<p><strong>Ses</strong> rolü. <code>ruzgar.wav</code> ve <code>adim.wav</code> dosyalarını bırak; ▶ ile dinle.</p>
+<ol><li><strong>Oda</strong> listesinden <strong>Bahçe</strong>, <strong>Ortam sesi:</strong> <code>ruzgar</code>.</li>
+<li>Kütüphanede <code>adim</code> seçiliyken <strong>+ Zemin (seçili sesle)</strong>: artık her yerde adım sesi var.</li>
+<li><strong>+ Yürüyüşe iki adım işareti:</strong> sesin, ayağın yere bastığı karelerde çalmasını sağlar.</li></ol>
+<img src="resim/11-ses.png" alt="Sesler" loading="lazy">
+<h3 id="49-menüler">4.9 Menüler</h3>
+<p><strong>UI/UX</strong> rolü. Oyunun bütün ekranları küçük resimlerle dizilir; hepsinin hazır bir şablonu var.</p>
+<img src="resim/12-arayuz.png" alt="Arayüz galerisi" loading="lazy">
+<p>Solda altta <strong>Hazır ekranların hepsi</strong> düğmesine bas. Ana menü, duraklatma (<strong>P</strong> ya da <strong>Esc</strong>), ayarlar, kaydet/yükle, envanter, görevler ve harita projeye eklenir ve yerlerine bağlanır. Oyunun artık menüyle açılır, başlığında projenin adı yazar.</p>
+<img src="resim/13-menu.png" alt="Ana menü" loading="lazy">
+<p>Bir yazıya tıkla, sağda değiştir. Bir düğmeyi sürükle, yerini değiştir. Renkler ve yazı tipi sağdaki listededir.</p>
+<h3 id="410-açılış-ve-son">4.10 Açılış ve son</h3>
+<p><strong>Sinematik</strong> rolü. Şablonlardan <strong>Açılış</strong>'ı seç: gece gökyüzü, başlık, iki alt yazı ve yavaş bir kamera hazır gelir. Zaman çizelgesinde bir alt yazıya tıkla ve kendi cümleni yaz:</p>
+<ul><li><code>O sabah Nermin Teyze'nin sesi bütün sokağı uyandırdı.</code></li>
+<li><code>Yine bir şeyini kaybetmiş olmalıydı.</code></li></ul>
+<img src="resim/14-sinematik.png" alt="Açılış sahnesi" loading="lazy">
+<p>Sonra <strong>+ Yeni sahne → Son kartları</strong>. Hiçbir katman seçili değilken sağ paneldeki <strong>Bitince</strong> bölümünde <strong>Sonra</strong> satırını <strong>Ekran aç</strong> yap ve ana menüyü seç: oyun bitince menüye döner. Kartlardan ikisinin yazısını değiştir: <code>O gün bahçe yeniden açıldı.</code> ve <code>Nermin Teyze anahtarı bir daha kaybetmedi.</code></p>
+<img src="resim/15-son.png" alt="Son sahnesi" loading="lazy">
+<p>Şimdi sahneleri oyuna bağla:</p>
+<ul><li><strong>Açılış:</strong> Seviye → Nermin Teyze'nin evi → oda panelinde <strong>Girişte ara sahne: Açılış</strong>. Yalnız ilk girişte oynar.</li>
+<li><strong>Son:</strong> Bahçe'ye geç, <strong>Olaylar → + Yeni kural → agac · kullanılınca</strong>, eylemi <strong>Ara sahne oynat: Son</strong>.</li></ul>
+<img src="resim/16-son-kural.png" alt="Son sahnesini açan kural" loading="lazy">
+<h3 id="411-oyna">4.11 Oyna</h3>
+<p><strong>F5</strong>. Oyun baştan, tam ekranda açılır: menü, <strong>Yeni oyun</strong>, açılış sahnesi, ev. Baştan sona bir kez bitir. <strong>F11</strong> editöre döner.</p>
+<h3 id="412-botlar-da-oynasın">4.12 Botlar da oynasın</h3>
+<p><strong>Test</strong> rolü. <strong>Hedef</strong> listesinden <strong>Görev bitti: Kayıp anahtar</strong>, <strong>Deneme</strong> <code>24</code>, <strong>Botları başlat</strong>. Yarım dakikada 24 deneme oyuncusu oyununu yaklaşık 20 dakika oynar; takılan, donan, hata veren yeri bulur.</p>
+<img src="resim/17-test.png" alt="Bot sonuçları" loading="lazy">
+<ul><li><strong>Kapsama</strong> sekmesi hiç görülmeyen oda, kart ve seçenekleri söyler.</li>
+<li><strong>Rota</strong> sekmesi oyunu en hızlı bitiren botun yolunu çizer.</li></ul>
+<img src="resim/18-kapsama.png" alt="Kapsama" loading="lazy">
+<img src="resim/19-rota.png" alt="Rota" loading="lazy">
+<h3 id="413-arkadaşına-ver">4.13 Arkadaşına ver</h3>
+<p>Sol üstte projenin adına tıkla, <strong>Oyunu paketle (dist)</strong>.</p>
+<img src="resim/20-paket.png" alt="Proje menüsü" loading="lazy">
+<p>Projenin içindeki <code>dist</code> klasöründe oyununun adını taşıyan bir klasör oluşur; içinde <code>Kayıp Anahtar.exe</code> ve <code>data</code> vardır. O klasörü sıkıştırıp gönder. Karşıdakinin hiçbir şey kurması gerekmez.</p>
+<p><strong>Tebrikler, bir oyun bitirdin.</strong> Bundan sonra yapacağın her oyun aynı adımların büyüğüdür.</p>
+<h2 id="5-nasıl-yaparım">5. Nasıl yaparım?</h2>
+<h3 id="odalar-ve-dünya">Odalar ve dünya</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>Yeni oda</td><td>Varlıklar'daki <strong>+</strong> ya da Seviye → <strong>Dünya</strong> → boş yere sağ tık</td></tr>
+<tr><td>İki odayı kapıyla bağlamak</td><td>Seviye → <strong>Dünya</strong> → bir odadan ötekine sürükle</td></tr>
+<tr><td>Bağlantıyı kaldırmak</td><td>Dünya'da çizgiye tıkla, <strong>Delete</strong></td></tr>
+<tr><td>Odayı bölmek (iç duvar)</td><td>Nesneler → Ekle → <strong>Duvar çiz (iç bölme)</strong>, köşelere tıkla, <strong>Enter</strong></td></tr>
+<tr><td>Üstünden atlanan alçak duvar</td><td>Ekle → <strong>Alçak duvar çiz (atlanır)</strong></td></tr>
+<tr><td>Duvarların görünüşü, dokusu</td><td>Hiçbir şey seçili değilken oda paneli → <strong>Duvar</strong></td></tr>
+<tr><td>Zemini karolarla boyamak</td><td>Seviye → <strong>Tilemap</strong> → görselini seç, <strong>Uygula</strong>, boya</td></tr>
+<tr><td>Tiled ya da LDtk haritası</td><td>Dosyayı seviye ekranına bırak</td></tr>
+<tr><td>Boyalı, katmanlı sahne</td><td>Nesneler → Görseller → <strong>Katmanlı sahne</strong></td></tr>
+<tr><td>Kamera bir bölgede kalsın / yaklaşsın</td><td>Ekle → <strong>Kamera bölgesi</strong>; oda panelinde <strong>Kamera ölçeği %</strong></td></tr>
+<tr><td>Kata göre harita, işaretler</td><td>Dünya'da kat düğmeleri; oda panelinde harita işareti</td></tr>
+<tr><td>Bir noktadan denemek</td><td><strong>Buradan oyna</strong>, sonra tuvale tıkla</td></tr></tbody></table>
+<h3 id="nesneler">Nesneler</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>İncelenince yazı</td><td>Nesneye sağ tık → Davranış ekle → <strong>İncelenebilir</strong></td></tr>
+<tr><td>Saklanma yeri</td><td>Davranış ekle → <strong>Saklanma yeri</strong></td></tr>
+<tr><td>Kayıt noktası</td><td>Davranış ekle → <strong>Kayıt noktası</strong></td></tr>
+<tr><td>Okunan mektup, günlük</td><td>Senarist → <strong>Belgeler</strong> → yaz; sonra nesnede Davranış ekle → <strong>Belge</strong></td></tr>
+<tr><td>Kırılan sandık</td><td>Davranış ekle → <strong>Kırılabilir</strong></td></tr>
+<tr><td>İtilen sandık</td><td>Nesne paneli → <strong>Fizik gövdesi</strong></td></tr>
+<tr><td>Işık, mum, lamba</td><td>Davranış ekle → <strong>Işık</strong> ya da Ekle → <strong>Işık</strong></td></tr>
+<tr><td>Yaklaşınca duyulan ses (saat, damla)</td><td>Davranış ekle → <strong>Ses kaynağı</strong></td></tr>
+<tr><td>Hareketli nesne ya da kişi</td><td>Nesne paneli → <strong>Animasyon</strong></td></tr>
+<tr><td>Bir şey olunca ortaya çıksın</td><td>Nesne paneli → <strong>Şu olunca var</strong></td></tr>
+<tr><td>Yanında yürüyen yoldaş</td><td>Yaratığa sağ tık → Davranış ekle → <strong>Yoldaş olsun (kapıdan da gelir)</strong></td></tr>
+<tr><td>Kendi kendine konuşan kişi</td><td>Konuşmayı yaz; nesne panelinde <strong>Ara laf</strong></td></tr>
+<tr><td>Aynı nesneden çok koymak</td><td><strong>Ctrl+D</strong>, ya da <strong>Ctrl+C / Ctrl+V</strong> (başka odaya da)</td></tr>
+<tr><td>Yanlışlıkla oynamasın</td><td>Sağ tık → <strong>Kilitle</strong></td></tr></tbody></table>
+<h3 id="kurallar-kodsuz">Kurallar (kodsuz)</h3>
+<p>Seviye → <strong>Olaylar</strong>. Her kural üç parçadır: <strong>ne zaman</strong>, <strong>eğer</strong>, <strong>o zaman</strong>.</p>
+<ul><li><strong>Ne zaman:</strong> nesne kullanılınca, alana girince ya da çıkınca, düşman ölünce ya da hasar alınca, boss evre değişince, yetenek kullanılınca.</li>
+<li><strong>Eğer:</strong> eşyası var, bayrak açık, değer en az, görev sürüyor ya da bitti, can, şans, yalnız bir kez …</li>
+<li><strong>O zaman:</strong> söyle, konuşma başlat, eşya ver ya da al, görev, ses, efekt, göster, gizle, ortaya çıkar, odaya git, ara sahne, ekran aç, bekle …</li></ul>
+<p>Aynı şeye birden çok kural yazabilirsin; üstteki önce çalışır.</p>
+<h3 id="konuşma-ve-hikâye">Konuşma ve hikâye</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>Hızlı yazmak</td><td>Senarist → <strong>Senaryo</strong> görünümü: düz metin yaz, <strong>Ctrl+Enter</strong></td></tr>
+<tr><td>Koşullu seçenek</td><td>Seçeneğin <strong>Koşul ve etki</strong> satırı</td></tr>
+<tr><td>Duruma göre başka söz</td><td>Kartta <strong>Akıllı cevaplar</strong></td></tr>
+<tr><td>Bir kez söylenen söz</td><td>Seçenekte <strong>Bir kez</strong></td></tr>
+<tr><td>Tek kart içinde duyguyu değiştirmek</td><td>Kartı ikiye böl, her birine kendi duygusunu ver</td></tr>
+<tr><td>Görevin adımları ve hedef yazısı</td><td><strong>Görevler</strong> → adım sayısı, <strong>Hedefler</strong></td></tr>
+<tr><td>Hikâyenin haritası</td><td><strong>Bölümler</strong>: her sahne bir kart; ▶ o sahneden başlatır</td></tr>
+<tr><td>Ortadan denemek</td><td>Bölümler'de kartın <strong>Oyun bu sahnede nasıl başlasın</strong> bölümü</td></tr>
+<tr><td>Seçmediğim seçenek ne yapardı</td><td><strong>Film şeridi</strong> → <strong>Bunu dene</strong></td></tr>
+<tr><td>Karakterin adı sonradan öğrenilsin</td><td>Karakter → <strong>Adı değişir</strong></td></tr>
+<tr><td>Konuşma kutusunun görünüşü</td><td>Diyalog panelinde <strong>Görünüş</strong> ya da UI/UX → Konuşma kutusu</td></tr>
+<tr><td>Cevap için süre vermek</td><td>Kartta <strong>Ayrıntılar</strong> → <strong>Seçmek için süre (sn)</strong>; altında <strong>Süre dolunca</strong> ne seçilsin</td></tr>
+<tr><td>Bir satırı seslendirmek</td><td>WAV ya da OGG dosyasını kartın üstüne bırak, ya da karta sağ tık → <strong>Ses dosyası bağla…</strong></td></tr>
+<tr><td>Seslendirme sanatçısına liste</td><td><strong>Çeviri</strong> → <strong>Seslendirme listesi…</strong>: her satır, kimin söylediği ve dosyanın adı</td></tr>
+<tr><td>İkinci dil</td><td><strong>Çeviri</strong> → dil kodu yaz (<code>en</code>), <strong>+ Dil</strong>; ya da tabloyu dışarı aktarıp çevirmene ver</td></tr>
+<tr><td>Japonca, Çince</td><td>Aynı yol; oyunun yazı tipine o harfleri taşıyan bir dosya yükle. Satırlar harf arasından bölünür</td></tr></tbody></table>
+<h3 id="karakter-ve-dövüş">Karakter ve dövüş</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>Aseprite'ı güncelledim, yenile</td><td>Animatör → animasyona sağ tık → <strong>Aseprite'tan yeniden al</strong></td></tr>
+<tr><td>Karakterin oyundaki boyu</td><td>Animatör → <strong>Oyundaki boy</strong>, ya da Seviye'de oyuncuyu köşesinden büyüt</td></tr>
+<tr><td>Kareye ses ya da efekt</td><td>Zaman çizelgesinde kareye sağ tık</td></tr>
+<tr><td>Vuruş dizisi (sol tık), atılma (Boşluk)</td><td>Animatör → <strong>Dövüş</strong></td></tr>
+<tr><td>Düşman yapmak</td><td>Seviye → Ekle → <strong>+ Düşman şablonu</strong>; animasyonunu, canını, hızını panelden ver</td></tr>
+<tr><td>Devriye, bekçi, kovalama</td><td>Düşmana sağ tık → <strong>Davranış ekle</strong></td></tr>
+<tr><td>Boss: saldırılar, evreler, kapanan kapılar</td><td>Şablonda <strong>Saldırılar</strong> ve <strong>Evreler</strong>; odada <strong>Boss dövüşü</strong></td></tr>
+<tr><td>Güç, zırh, direnç</td><td>Veritabanı → <strong>Statlar</strong> → <strong>Hazır set ekle</strong></td></tr>
+<tr><td>Q, R gibi yetenekler</td><td>Veritabanı → <strong>Yetenekler</strong>; etkisini <strong>Kural yaz</strong> ile kur</td></tr>
+<tr><td>Aynı çizim, başka renk</td><td>Animatör → <strong>Paletleri düzenle…</strong></td></tr>
+<tr><td>Üstüne giyilen şey, yara</td><td>Animatör → <strong>Takılı parçalar</strong></td></tr></tbody></table>
+<h3 id="ses-ve-görünüm">Ses ve görünüm</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>Odanın müziği</td><td>Ses → oda seç → <strong>Müzik</strong></td></tr>
+<tr><td>Kovalanınca yükselen müzik</td><td>Ses → <strong>+ Gerilim katmanı</strong></td></tr>
+<tr><td>Zemine göre adım sesi</td><td>Ses → <strong>Adım sesleri</strong>; karoda Tilemap → <strong>Malzeme</strong></td></tr>
+<tr><td>Aynı ses hep aynı duyulmasın</td><td>Sesi seç → <strong>Çeşitleme</strong></td></tr>
+<tr><td>Işık duvarın arkasına geçmesin</td><td>Oda paneli → <strong>Işık duvardan geçmez (proje)</strong></td></tr>
+<tr><td>Oyuncu dolabın arkasında kaybolmasın</td><td>Oda paneli → <strong>Oyuncunun önündeki saydamlaşır % (proje)</strong></td></tr>
+<tr><td>Işık, eşyanın gölgesini yere düşürsün</td><td>Oda paneli → <strong>Işık gölge düşürür % (proje)</strong></td></tr>
+<tr><td>Güneşli ya da ay ışıklı sokak</td><td>Oda paneli → <strong>Güneş ya da ay gölgesi</strong>, sonra <strong>Gölge düşer</strong></td></tr>
+<tr><td>Sütun, yüz, taş ışıkta hacimli dursun</td><td>Nesne paneli → <strong>Kabartı (ışıkta hacim)</strong> → <strong>Çizimden üret</strong></td></tr>
+<tr><td>Karanlık oda</td><td>Oda paneli → <strong>Karanlık %</strong>, sonra birkaç ışık koy</td></tr>
+<tr><td>Köşe kararması, gren, renk tonu</td><td>Oda paneli → <strong>Görünüm</strong></td></tr>
+<tr><td>Yağmur, kar, toz, sis</td><td>Ekle → <strong>Parçacık: Yağmur</strong> ve ötekiler</td></tr>
+<tr><td>Duymayan oyuncu için "[kapı gıcırdadı]"</td><td>Ses → sesi seç → <strong>Altyazı</strong></td></tr>
+<tr><td>Koridor yankılansın, mağara uğuldasın</td><td>Ses → oda seç → <strong>Yankı</strong></td></tr>
+<tr><td>Duvarın ardındaki ses boğuk gelsin</td><td>Ses → <strong>Duvarın arkasındaki ses boğuk (proje)</strong></td></tr>
+<tr><td>Aynada yansıma, su</td><td>Ekle → <strong>Ayna (duvarda)</strong> / <strong>Su yansıması</strong></td></tr></tbody></table>
+<h3 id="arayüz">Arayüz</h3>
+<table><thead><tr><th>İstediğin</th><th>Nereden</th></tr></thead><tbody><tr><td>Can çubuğu, eşya sayacı</td><td>UI/UX → <strong>Hazır HUD</strong>, sonra <strong>+ HUD öğesi</strong></td></tr>
+<tr><td>Tuşla açılan ekran (I: çanta)</td><td>Ekranın panelinde <strong>Oyunda açan tuş</strong></td></tr>
+<tr><td>Ölüm ekranı</td><td><strong>Oyunun ayarları</strong> → <strong>Hazır ölüm ekranını ekle</strong></td></tr>
+<tr><td>Motorun yazdığı bir sözü değiştirmek</td><td>UI/UX → <strong>Motorun yazıları</strong></td></tr>
+<tr><td>Ekrandaki bir şeyin ayarı nerede</td><td>Önizlemede üstüne sağ tık: ayarı açılır</td></tr>
+<tr><td>Yazı tipi</td><td>Ekranın panelinde <strong>Yazı tipi</strong>: altı hazır ya da kendi dosyan</td></tr>
+<tr><td>Oyun kendisi kaydetsin</td><td><strong>Oyunun ayarları</strong> → <strong>Otomatik kayıt</strong></td></tr>
+<tr><td>Konuşmayı geri okumak, hızlı geçmek</td><td>Hazır gelir (<strong>TAB</strong>, <strong>CTRL</strong> basılı); tuşları <strong>Oyunun ayarları</strong> → <strong>Konuşma</strong></td></tr>
+<tr><td>Oyun kolunun düğmeleri</td><td><strong>Oyunun ayarları</strong> → <strong>Oyun kolu</strong></td></tr>
+<tr><td>Konuşanın ağzı oynasın, gözü kırpsın</td><td>Senarist → Karakterler → <strong>Açık ağız</strong>, <strong>Kapalı göz</strong></td></tr>
+<tr><td>Başarım</td><td>Seviye → Veritabanı → <strong>Başarımlar</strong> → <strong>+ Yeni başarım</strong>; koşulunu listeden seç</td></tr>
+<tr><td>Bir parçayı her ekranda kullanmak</td><td>Öğeleri seç → sağ tık → <strong>Bileşen yap</strong></td></tr></tbody></table>
+<h2 id="6-hikâye-ve-korku-tarifleri">6. Hikâye ve korku tarifleri</h2>
+<p>Her tarif bir akşamlık iştir ve kodsuzdur.</p>
+<p><strong>Karanlık koridor.</strong> Oda panelinde <strong>Karanlık</strong> <code>80</code>. Oyuncuyu seçip ona ışık ver ya da duvara iki mum koy (Ekle → <strong>Işık</strong>). Ses'te odaya düşük bir ortam sesi ve bir yere damla sesi koy. Karanlıkta düşman da daha az görür.</p>
+<p><strong>Kovalayan yaratık.</strong> Yaratığa sağ tık → Davranış ekle → <strong>Kovalasın</strong>. Ekle → <strong>Alan</strong> ile koridorun sonuna bir alan çiz ve yaratığın panelinde <strong>Kaçış alanı</strong> olarak seç: oraya varan kurtulur. Yolun ortasına <strong>Saklanma yeri</strong> olan bir dolap koy. Ses'te <strong>+ Gerilim katmanı</strong> ekle; kovalama başlayınca müzik kendiliğinden kalınlaşır.</p>
+<p><strong>Üç sona giden hikâye.</strong> Senarist'te bir <strong>değer</strong> aç (<code>güven</code>). Seçeneklere <strong>Değere ekle</strong> etkisi ver. Son konuşmada üç seçenek yap, her birine koşul koy: <em>güven en az 8</em>, <em>güven en az 4</em>, koşulsuz. Her biri kendi sinematiğine gitsin. <strong>Test → Hedef</strong> ile botlara her sonu arattır; ulaşılamayan son varsa söylerler.</p>
+<p><strong>Öteki yüz.</strong> Seviye → <strong>Dünya</strong> → odaya sağ tık → <strong>Öteki yüzünü yarat</strong>. Odanın ters hâli oluşur; asıl odada değiştirdiğin her şey oraya da gelir. Orada bir dolabı sil, duvarı karart, bir şey ekle. Aynaya sağ tık → Davranış ekle → <strong>Öteki yüze geçiş</strong>.</p>
+<p><strong>Çürüyen ev.</strong> Veritabanı → <strong>Bölgeler</strong> → <strong>+ Yeni bölge</strong>. Odaları bölgeye kat. Oyuncu orada kaldıkça sayı artar; her düzeyde köşeler kararır, gren artar, düşmanlar güçlenir. Lekeleri <strong>Şu olunca var: bölge düzeyi en az 2</strong> ile koy: duvarlar gözünün önünde değil, odaya döndüğünde değişir.</p>
+<p><strong>Önce ses, sonra görüntü.</strong> Bir alan çiz, kuralı <em>girince, yalnız bir kez</em>: <strong>Ses çal</strong> (kapı gıcırtısı), <strong>Bekle</strong> <code>1500</code>, <strong>Göster</strong> (gölge), <strong>Bekle</strong> <code>400</code>, <strong>Gizle</strong>. Korku, gördüğünden çok beklediğindir.</p>
+<p><strong>Boss.</strong> Düşman şablonunda <strong>Saldırı ekle</strong>: hazır yedi saldırıdan üçü yeter. Her saldırının <strong>Hazırlığı</strong> oyuncunun göreceği işarettir, kısaltmadan önce iki kere düşün. <strong>Evreler</strong> <code>60 30</code>. Odada yaratığa sağ tık → <strong>Boss dövüşü</strong>: kapılar kapanır, müzik girer, yenilince açılır.</p>
+<p><strong>Menünün arkasında yaşayan görüntü.</strong> Sinematik → <strong>Menü arkası</strong> şablonu; kendi resimlerini katman yap. UI/UX → ana menü → <strong>Arkada oynayan sahne</strong>.</p>
+<h3 id="oyuncunun-rahatlığı">Oyuncunun rahatlığı</h3>
+<p>Oyuncular hikâye oyununda bunları bekler. Hepsi motorda hazırdır; hazır <strong>Ayarlar</strong> ekranını eklersen (UI/UX → <strong>Hazır ekranların hepsi</strong>) oyuncu da seçebilir:</p>
+<table><thead><tr><th>Ne</th><th>Oyuncu ne görür</th></tr></thead><tbody><tr><td>Konuşma geçmişi</td><td>Konuşurken <strong>TAB</strong>: söylenen son 64 satır ve seçilenler</td></tr>
+<tr><td>Kendiliğinden ilerleyen yazı</td><td>Ayarlar → Konuşma: yavaş, orta, hızlı</td></tr>
+<tr><td>Okunmuş yazıyı hızlı geçme</td><td><strong>CTRL</strong> basılı; okunmamış satırda ve seçimde durur</td></tr>
+<tr><td>Süreli seçimi uzatma</td><td>İki kat süre ya da süresiz</td></tr>
+<tr><td>Yazı hızı, sarsıntı, parlama, kol titreşimi</td><td>Ayarlar → <strong>Ses, dil</strong> ve <strong>Görünüş</strong></td></tr>
+<tr><td>Koşuyu basılı tutmadan</td><td>Ayarlar → Konuşma sayfasında <strong>Koşu</strong>: aç / kapa</td></tr>
+<tr><td>Tuşları değiştirme</td><td>Hazır <strong>Tuşlar</strong> ekranı</td></tr>
+<tr><td>Ses altyazısı, renk körlüğü düzeltmesi, yüksek karşıtlık, kullanılabilir şeylere işaret</td><td>Ayarlar → <strong>Erişim</strong></td></tr></tbody></table>
+<h2 id="7-kod-ne-zaman-gerekir">7. Kod ne zaman gerekir</h2>
+<p>Oda, konuşma, görev, sahne, menü ve çoğu bulmaca kodsuzdur. Kod, oyununa özgü bir kural istediğinde gerekir: özel bir mini oyun, alışılmadık bir silah, kendi sayaçların.</p>
+<p>Kod <strong>Yazılımcı</strong> rolünde, <code>main.magc</code> dosyasında yazılır. Dil C'ye benzer, kaydedince oyun kapanmadan devreye girer. Bir projenin en kısa kodu şudur:</p>
+<pre><code>void Start() { Room(ROOM_START); }
+void Game() { PlayerControl(); }</code></pre>
+<p>Bir nesneye olay eklemenin kolay yolu: <strong>Kod haritası</strong>nda önizlemedeki nesneye tıkla, <strong>+ kullanılınca olayı ekle</strong>. Kod dosyaya eklenir, nesneye bağlanır, sen içini doldurursun:</p>
+<pre><code>event DolapKullan() {
+    if (Once(DOLAP_ACILDI)) {
+        Sound(SOUND_KAPI);
+        wait 400;
+        AddItem(ITEM_FENER, 1);
+        Say("Rafın arkasında bir fener vardı.");
+    } else {
+        Say("Boş.");
+    }
+}</code></pre>
+<p>Bilmen gereken beş şey:</p>
+<ul><li>İçeriğin adı koda büyük harfle gelir: <code>item.fener</code> → <code>ITEM_FENER</code>, <code>sound.kapi</code> → <code>SOUND_KAPI</code>, oda <code>start</code> → <code>ROOM_START</code>.</li>
+<li><code>Get</code>, <code>Set</code>, <code>Add</code> her şeyi okur ve değiştirir: <code>Set(PLAYER, WALK_SPEED, 180);</code></li>
+<li>Oyunun değerleri <code>GAME</code> üzerindedir: <code>Add(GAME, GUVEN, 1);</code></li>
+<li><code>wait 400;</code> 400 milisaniye bekler, oyun durmaz.</li>
+<li>Yazarken öneri listesi açılır: motorun fonksiyonları ve projendeki adlar. <strong>Enter</strong> yazar, <strong>Ctrl+Boşluk</strong> listeyi elle açar.</li>
+<li>Yanlış yazdığın adın doğrusunu editör önerir. <strong>API</strong> sekmesinde her fonksiyonun açıklaması ve örneği var; <strong>İmlece ekle</strong> kodu senin yerine yazar.</li></ul>
+<p>Kuralların ürettiği kod <code>// @rules-begin</code> ile <code>// @rules-end</code> arasındadır. Oraya elle yazma, editör yeniden yazar.</p>
+<p>Dilin tamamı: <a href="README.html#4-oyun-kodu-oyun-dili-magc">README, bölüm 4</a>. Fonksiyonlar: <code>docs/reference/functions.md</code>.</p>
+<h2 id="8-denemek-düzeltmek-yayınlamak">8. Denemek, düzeltmek, yayınlamak</h2>
+<p><strong>Önizlemede:</strong> geri sarma düğmesi son saniyeleri geri alır; hatayı gördüğün an geri sar ve kare kare izle. Göz simgesinden oyunu yavaşlatabilir, geçilmez yerleri ve düşmanların görüşünü açabilirsin.</p>
+<p><strong>Botlarla:</strong> her büyük değişiklikten sonra <strong>Botları başlat</strong>. Bulgu çıkarsa:</p>
+<ol><li>Bulguya çift tık: önizleme o ana kadar aynısını oynatır ve durur.</li>
+<li>Düzelt.</li>
+<li><strong>+ Teste ekle:</strong> bot aynı oyunu bir daha oynar; hata geri dönerse söyler.</li></ol>
+<p><strong>Kurallarla:</strong> Test → <strong>Kurallar</strong> → "Anahtar bir kez alınınca kaybolmaz" gibi hep doğru kalması gerekenleri yaz. Botlar ve sen oynarken editör denetler.</p>
+<p><strong>Oyuncularla:</strong> Test → <strong>Oyuncu kaydını aç</strong>, sonra paketle ve bir arkadaşına ver. Oyun, kendi klasöründeki <code>playtest</code> klasörüne arkadaşının nereden geçtiğini, nerede öldüğünü ve takıldığını yazar (internete bir şey gönderilmez). O dosyayı sana göndersin, editöre bırak: odaların üstünde yolu ve işaretleri görünür. Oyun çökerse <code>crash</code> klasöründeki rapor hatanın yerini söyler.</p>
+<p><strong>Yayın öncesi liste:</strong></p>
+<ul><li><input type="checkbox">Sorunlar listesi boş.</li>
+<li><input type="checkbox">Botlar "Hepsi" kişiliğiyle ve <strong>Uç durumlarla</strong> açıkken bulgu vermiyor.</li>
+<li><input type="checkbox">Kapsama'da görülmeyen oda, konuşma ya da son yok.</li>
+<li><input type="checkbox">Oyunu baştan sona paketlenmiş hâliyle bir kez bitirdin.</li>
+<li><input type="checkbox">Başka bir bilgisayarda açtın.</li>
+<li><input type="checkbox">Kaydet, çık, aç, yükle çalışıyor.</li></ul>
+<p>Yayından sonra düzeltme yaparsan oyuncunun eski kaydı yine açılır. Tek kural: yayınlanmış bir eşyanın, görevin ya da bayrağın <strong>iç adını değiştirme</strong>; görünen adını istediğin gibi değiştirebilirsin.</p>
+<h2 id="9-ekip-olarak-çalışmak">9. Ekip olarak çalışmak</h2>
+<ul><li><strong>Herkes kendi rolünde.</strong> Oda, konuşma, ekran ve sahne ayrı dosyalardır; iki kişi aynı anda ayrı dosyalarda çalışabilir.</li>
+<li><strong>Notlar:</strong> üst çubuktaki <strong>Notlar</strong> bulunduğun odaya, konuşmaya ya da ekrana not bırakır. Yazanın adı ve tarihi görünür; notlar projeyle birlikte taşınır.</li>
+<li><strong>Hatalar ortak:</strong> Test → <strong>Hatalar</strong> listesi proje klasöründedir, ekip aynı listeyi görür.</li>
+<li><strong>Parça paylaşmak:</strong> Veritabanı → <strong>Paket</strong> seçtiğin içerikleri bütün resim ve sesleriyle tek dosya yapar (<code>.magpaket</code>). Karşıdaki dosyayı editöre bırakır.</li>
+<li><strong>Projeyi paylaşmak:</strong> şimdilik git ya da ortak klasör. Editörün kendi birleştirme aracı henüz yok; aynı dosyada aynı anda iki kişi çalışmasın.</li>
+<li><strong>Yapay zekâya sormak:</strong> bir soruna ya da nesneye sağ tık → <strong>Yapay zekâ için paketle…</strong>. Editör ilgili her şeyi tek metinde toplar, kopyalayıp istediğin yardımcıya yapıştırırsın. Motor internete hiçbir şey göndermez.</li></ul>
+<h2 id="10-sorun-giderme">10. Sorun giderme</h2>
+<table><thead><tr><th>Ne oluyor</th><th>Neden</th><th>Ne yapmalı</th></tr></thead><tbody><tr><td>Önizlemede ses yok</td><td>Önizleme seçili değil, hoparlör kapalı ya da hız %100 değil</td><td>Önizlemeye tıkla; hoparlör düğmesine bak</td></tr>
+<tr><td>Önizleme siyah</td><td>Oyun duraklatılmış ya da bir sahnenin başında</td><td>▶ bas; baştan başlat düğmesini dene</td></tr>
+<tr><td>Klavye oyuna gitmiyor</td><td>Önizleme seçili değil</td><td>Önizlemeye bir kez tıkla (çerçevesi sarı olur)</td></tr>
+<tr><td>Karakter kutu olarak görünüyor</td><td>Oyuncunun animasyonu seçilmemiş</td><td>Animatör → <strong>Oyuncunun animasyonu yap</strong></td></tr>
+<tr><td>Karakter koşarken yürüyor</td><td>Koşu klibi yok</td><td>Beklenen davranış; koşu klibi çizilince kendiliğinden kullanılır</td></tr>
+<tr><td>Nesnenin içinden geçiliyor ya da uzaktan çarpılıyor</td><td>Ayak kutusu çizime uymuyor</td><td>Kutunun sağ alt köşesini sürükle</td></tr>
+<tr><td>Yaratığın çevresi kırmızı</td><td>Duvarın ya da bir nesnenin içinde</td><td>Boş bir yere taşı; neden panelde yazar</td></tr>
+<tr><td>Kapı açılmıyor</td><td>Kilitli ve anahtar yok, ya da kapının önü kapalı</td><td>Kapıya tıkla, kilidine bak; Sorunlar'ı oku</td></tr>
+<tr><td>Seçenek gri</td><td>Koşulu tutmuyor</td><td>Senarist → <strong>Değerler</strong>'den değeri değiştirip dene</td></tr>
+<tr><td>Kural çalışmıyor</td><td>Koşulu tutmuyor ya da "yalnız bir kez" zaten çalıştı</td><td>Test → <strong>Dünya</strong>: hangi değerin ne zaman, neden değiştiği yazar</td></tr>
+<tr><td>Ses çıkmıyor</td><td>Dosya türü ya da kanal kapalı</td><td>WAV (16 bit, 44100 ya da 48000) ya da OGG kullan; Ses → Karıştırıcı</td></tr>
+<tr><td>Resim bulanık</td><td>Piksel sanatı küçültülmüş</td><td>Boyu %50, %100, %200 gibi seç; ya da resim boyalıysa <strong>Boyalı çizim</strong>i aç</td></tr>
+<tr><td>Karakterin üstünde çizgi, kopuk parça</td><td>Karedeki çizim hatası</td><td>Animatör → <strong>Denetim</strong> satırına tıkla, kareyi gösterir</td></tr>
+<tr><td>"Bu dosya okunamıyor"</td><td>Dosya elle bozulmuş</td><td><strong>Dosyayı aç</strong> hatalı satırda açar; ya da <strong>Yedekten geri getir</strong></td></tr>
+<tr><td>"Oyun çöktü"</td><td>Koddaki bir hata</td><td>İleti satırı yazar; düzelt, yeniden başlat. Editör açık kalır</td></tr>
+<tr><td>Paketlenmiyor</td><td>Sorunlar'da hata var ya da oynatıcı hazır değil</td><td>Hatayı düzelt; oynatıcı için editörü açtıktan sonra yarım dakika bekle</td></tr>
+<tr><td>Yanlış bir şey sildim</td><td></td><td><strong>Ctrl+Z</strong>; olmadıysa <strong>⋯ → Yedekler…</strong></td></tr>
+<tr><td>Yazılar küçük</td><td></td><td><strong>⋯ → Yazıyı büyüt</strong></td></tr>
+<tr><td>Panel kayboldu</td><td>Bölümü kapanmış ya da çok daralmış</td><td>Başlığına tıkla; <strong>⋯ → Panelleri varsayılana döndür</strong></td></tr></tbody></table>
+<h2 id="11-kısayollar">11. Kısayollar</h2>
+<p>Her ekranda:</p>
+<table><thead><tr><th>Tuş</th><th>İş</th></tr></thead><tbody><tr><td><strong>F5</strong> / <strong>Shift+F5</strong></td><td>Oyunu baştan / bu odadan oyna</td></tr>
+<tr><td><strong>F11</strong></td><td>Önizlemeyi tam ekran yap ya da kapat</td></tr>
+<tr><td><strong>Ctrl+S</strong></td><td>Her şeyi kaydet</td></tr>
+<tr><td><strong>Ctrl+Z</strong> / <strong>Ctrl+Y</strong></td><td>Geri al / yinele</td></tr>
+<tr><td><strong>Ctrl+P</strong></td><td>Her şeyi ara</td></tr>
+<tr><td><strong>Ctrl+F</strong></td><td>Bulunduğun ekranda ara</td></tr>
+<tr><td><strong>F2</strong>, <strong>Ctrl+D</strong>, <strong>Delete</strong></td><td>Yeniden adlandır, çoğalt, sil</td></tr>
+<tr><td><strong>F1</strong></td><td>Bulunduğun rolün kısayolları</td></tr>
+<tr><td><strong>Esc</strong></td><td>Seçimi bırak, pencereyi kapat</td></tr>
+<tr><td>Tekerlek, orta tuş</td><td>Yakınlaştır, kaydır</td></tr></tbody></table>
+<p>Rol rol en çok kullanılanlar:</p>
+<table><thead><tr><th>Rol</th><th>Tuşlar</th></tr></thead><tbody><tr><td>Seviye</td><td>Oklar 1 birim taşır, <strong>Shift</strong> ile ızgara kadar; <strong>R</strong> döndürür, <strong>F</strong> aynalar, <strong>+ / −</strong> boy, <strong>0</strong> odayı sığdırır; Tilemap'te <strong>B</strong> fırça, <strong>R</strong> dikdörtgen, <strong>F</strong> doldur, <strong>E</strong> silgi, <strong>I</strong> damlalık</td></tr>
+<tr><td>Animatör</td><td><strong>Boşluk</strong> oynat, <strong>← →</strong> kare, <strong>↑ ↓</strong> klip</td></tr>
+<tr><td>Senarist</td><td><strong>Tab</strong> sonraki kart, <strong>Enter</strong> metni yaz, <strong>F</strong> sığdır</td></tr>
+<tr><td>Sinematik</td><td><strong>Boşluk</strong> oynat, <strong>← →</strong> 0,1 saniye, <strong>K</strong> anahtar koy</td></tr>
+<tr><td>UI/UX</td><td>Oklar 4 birim, <strong>Ctrl+G</strong> grupla, <strong>Alt</strong> yapışmayı kapatır</td></tr>
+<tr><td>Yazılımcı</td><td>Satır numarasına tık: kesme noktası; <strong>Ctrl+Boşluk</strong> öneri listesi</td></tr></tbody></table>
+<p>Oyunda: <strong>W A S D</strong> yürü, <strong>Shift</strong> koş, <strong>E</strong> kullan, <strong>P</strong> ya da <strong>Esc</strong> duraklat, <strong>M</strong> harita, <strong>Boşluk</strong> atıl (dövüş varsa), sol tık vur.</p>
+<h2 id="12-sınırlar-ve-motorun-yapmadıkları">12. Sınırlar ve motorun yapmadıkları</h2>
+<p>Bir oyunun sığacağı en büyük boylar:</p>
+<table><thead><tr><th>Ne</th><th>En çok</th></tr></thead><tbody><tr><td>Oda</td><td>256</td></tr>
+<tr><td>Bir odada nesne, alan ve yaratık</td><td>256</td></tr>
+<tr><td>Bir odada ışık / parçacık kaynağı</td><td>64 / 48</td></tr>
+<tr><td>Konuşma / kart / seçenek</td><td>512 / 8192 / 4096</td></tr>
+<tr><td>Karakter / görev</td><td>64 / 128</td></tr>
+<tr><td>Bayrak / değer</td><td>512 / 512</td></tr>
+<tr><td>Eşya, ses, görsel</td><td>4096</td></tr>
+<tr><td>Bir görselin boyu</td><td>2048 × 2048 (kare sayfası 8192)</td></tr>
+<tr><td>Çeviri satırı</td><td>Sınır yok</td></tr></tbody></table>
+<p>Neden sınır var? Motor oyunun her anını saklar; geri sarma, kayıt ve botlar bu yüzden her zaman birebir aynı sonucu verir. Bunun için oyunun durumunun yeri baştan ayrılır. Oyunun anına girmeyen şeylerde (çeviri, metin, dosya sayısı) sınır ya yoktur ya da çok yüksektir. Birkaç saatlik bir hikâye oyunu bu sayıların küçük bir kısmını kullanır.</p>
+<p>Motor şunları <strong>yapmaz</strong>:</p>
+<ul><li><strong>İzometrik görünüm ve 3B oyun.</strong> Kamera yukarıdan ve biraz önden bakar.</li>
+<li><strong>Windows dışı.</strong> Telefon, konsol, Mac yok.</li>
+<li><strong>Her oyun kolu.</strong> Xbox kolu ve onu taklit eden kollar çalışır; PlayStation kolu Steam üzerinden.</li>
+<li><strong>Çevrim içi oyun.</strong></li>
+<li><strong>Sağdan sola yazı.</strong> Arapça ve İbranice yok; Japonca ve Çince var.</li>
+<li><strong>Kendiliğinden animasyon üretmek.</strong> Kareleri sen ya da sanatçın çizer; motor onları alır, denetler, oynatır.</li>
+<li><strong>Ekip birleştirme aracı.</strong> Şimdilik git.</li></ul>
+<p>Bunlardan biri oyunun için şartsa bunu baştan bil.</p></main></body></html>

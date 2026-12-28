@@ -1,0 +1,40 @@
+// Oyun davranışı tek dosyada; panel yerleşimini motor yapar.
+bool menu=true;
+bool sound=true;
+int volume=25;
+void Start() {
+    Player(150,250); PlayerAnimation("@anim.media"); Follow(CAMERA, PLAYER, 0);
+    volume=AudioLevel(AUDIO_AMBIENCE); sound=volume>0; Ambience(SOUND_ROOM);
+}
+void Game() {
+    // Menü kısayolu ham tuş sorgusudur: modal yakalamadan etkilenmez.
+    if(Pressed(KEY_P)) { menu=!menu; }
+    UIModal(menu);
+    UIHint("P menü  TAB odak  ENTER seç  1/2/3 çözünürlük  4 normale dön");
+    if(Pressed(KEY_1)) { UIPreview(800,600); }
+    if(Pressed(KEY_2)) { UIPreview(1280,720); }
+    if(Pressed(KEY_3)) { UIPreview(1920,1080); }
+    if(Pressed(KEY_4)) { UIPreview(0,0); }
+    if(menu) {
+        UIPanel(UI_CENTER,420,440);
+        UIText("Çığ, ölçü, ışık: Türkçe. Panel içerikleri kendiliğinden alt alta dizilir.");
+        sound=UIToggle(1,"Ortam sesi",sound);
+        volume=UISlider(2,"Ses düzeyi",volume);
+        if(sound) { Volume(AUDIO_AMBIENCE,volume); }
+        else { Volume(AUDIO_AMBIENCE,0); }
+        if(UIButton(3,"UI ölçeğini değiştir")) {
+            if(UIScaleLevel()==100) { UIScale(125); }
+            else { UIScale(100); }
+        }
+        if(UIButton(4,"Kullan: E / F")) {
+            if(BoundKey(INPUT_USE)==KEY_E) { Bind(INPUT_USE,KEY_F); }
+            else { Bind(INPUT_USE,KEY_E); }
+        }
+        if(UIButton(5,"Oyuna dön")) { menu=false; UIModal(false); }
+        UIEnd();
+    }
+    PlayerControl();
+    if(Pressed(INPUT_USE)) { Add(GAME,512,1); }
+    if(BoundKey(INPUT_USE)==KEY_F) { UIText("Kullan: F / Kapanışta kaydedilir"); }
+    else { UIText("Kullan: E / Kapanışta kaydedilir"); }
+}

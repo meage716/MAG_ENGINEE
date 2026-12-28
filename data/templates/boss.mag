@@ -1,0 +1,6 @@
+MAG_TEMPLATE 1
+# Boss nobetciden turer: ayni animasyon, daha fazla can ve hasar, ikinci evre.
+extends @template.guard
+boss 1
+max_health 200
+damage 18

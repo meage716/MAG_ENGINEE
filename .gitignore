@@ -1,0 +1,23 @@
+# Derleme ciktilari ve ara dosyalar
+build/
+build_output/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Loglar ve gecici goruntu ciktilari
+*.log
+*.ppm
+
+# Editor/IDE
+.vs/
+.vscode/
+*.suo
+*.user
+
+# Testlerin depo kokunde biraktigi rapor ve Python ara dosyalari
+role_tasks.txt
+__pycache__/

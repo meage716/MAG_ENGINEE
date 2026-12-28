@@ -1,0 +1,18 @@
+MAG_ANIM 1
+sheet @image.hero 16 24
+# clip state firstDirectionRow firstColumn frameCount fps loop/once
+# Each clip has four consecutive rows: down, left, right, up.
+clip idle 0 0 1 4 loop
+clip walk 4 0 4 8 loop
+clip run 8 0 4 14 loop
+clip attack 12 0 4 12 once
+clip hurt 16 0 2 12 once
+clip death 20 0 4 8 once
+clip dodge 24 0 4 18 once
+
+# Prepare frame count, active frame count; remaining frames recover.
+attack_frames 1 2
+grip down 0 12 13
+grip left 0 3 13
+grip right 0 12 13
+grip up 0 4 11

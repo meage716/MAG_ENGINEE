@@ -1,0 +1,24 @@
+// Oyunun davranışını bu tek dosyada değiştir.
+enum QuestId { LOST_DOCUMENT };
+enum ItemId { DOCUMENT };
+object guard;
+object cabinet;
+event Messenger() { Set(GAME,1,1); Add(GAME,512,5); }
+event TalkGuard() { Talk(0); }
+event SearchCabinet() { if(Quest(LOST_DOCUMENT)==1 && ItemCount(DOCUMENT)==0) { AddItem(DOCUMENT,1); } }
+void Start() {
+    RoomSize(1000,700); RoomWalls(); Player(220,260); Follow(CAMERA, PLAYER, 0);
+    Set(PLAYER, WALK_SPEED, 180); Set(PLAYER, RUN_SPEED, 300);
+    guard=Prop(320,300,40,24); cabinet=Prop(520,300,60,30);
+    Item(DOCUMENT); ItemName(DOCUMENT,"Kayıp belge"); ItemGroup(DOCUMENT,ITEM_QUEST);
+    Set(GAME,512,15);
+    On(guard,ON_USE,TalkGuard); On(cabinet,ON_USE,SearchCabinet);
+}
+void Game() {
+    UIHint("WASD: yürü  E: konuş / belge  3: güven kazan  P: çanta");
+    PlayerControl();
+    if(!Talking() && Pressed(KEY_3)) { Add(GAME,512,5); }
+    Inventory();
+    if(Quest(LOST_DOCUMENT)==2) { UIText("GÖREV TAMAMLANDI / ödül bir kez verildi"); }
+    else { UIText("Güvenlik solda, belge dolabı sağda."); }
+}

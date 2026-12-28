@@ -1,0 +1,25 @@
+# Editor kodu bicimi (25.1b). Yalniz bosluk degisir: icerme sirasi, yorumlar ve metin sabitleri oldugu gibi kalir.
+BasedOnStyle: LLVM
+Language: Cpp
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 130
+LineEnding: DeriveLF
+SortIncludes: Never
+IncludeBlocks: Preserve
+ReflowComments: false
+BreakStringLiterals: false
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+AlignTrailingComments: false
+AlignConsecutiveMacros: None
+AlignEscapedNewlines: DontAlign
+AlignArrayOfStructures: None
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+SpaceBeforeParens: ControlStatements

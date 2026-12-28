@@ -1,0 +1,103 @@
+// Kamci dovusu: oyuna ozgu kurallar oyunun betiginde, motorun genel parcalari ustunde.
+// Motor: oyuncu animasyonundaki 'combo' kayitlari (sol tik dizisi) ve 'dash' kaydi (Bosluk atilmasi), HitLine,
+// Set(PLAYER, COMBO_REACH | COMBO_SPEED | COMBO_ANGLE | DASH_READY), Get(PLAYER, DASHING).
+// Bu dosya: Kamci Mizragi (sag tik, fareye dogru duz cizgi, bekleme, isabette guclenme), atilma haklari ve atilmanin
+// carpma hasari.
+//
+// Kullanim: dosyayi projenin data/ klasorune kopyala; betiginin basina   include "kamci_dovusu.magc";
+// ve Game fonksiyonuna   KamciDovusu();   yaz. Sayilari asagidan degistir.
+// Karakterin boyu sonradan degisecekse mesafeleri cizim pikseliyle yaz ve Get(PLAYER, DRAW_SCALE) ile carp: boyla uyar.
+
+int MIZRAK_BOY = 256;       // piksel
+int MIZRAK_EN = 24;         // piksel
+int MIZRAK_HASAR = 120;     // saldiri gucunun yuzdesi
+int MIZRAK_BEKLEME = 4000;  // ms
+int GUC_SURE = 3000;        // ms: isabetten sonra dizi menzili ve hizi artar
+int GUC_MENZIL = 125;       // yuzde
+int GUC_HIZ = 120;          // yuzde
+int GUC_ACI = 200;          // yuzde: guclenmede dizinin yayi genisler (alan hasari)
+int ATILMA_HAK = 2;
+int ATILMA_DOLMA = 3500;    // ms: haklar teker teker dolar
+int ATILMA_HASAR = 40;      // yuzde; her atilmada her dusmana bir kez (0: yok)
+
+int mizrak_hazir = 0;       // Time() bu degere gelince mizrak hazir
+int guc_bitis = 0;          // 0: guclenme yok
+int atilma_hak = 2;
+int atilma_dolum = 0;
+bool atiliyordu = false;
+object atilma_vurulan[16];
+int atilma_vurulan_sayi = 0;
+
+// Karekok (Newton): oyun dilinde sqrt yok.
+number Kok(number v) {
+    if (v <= 0) { return 0; }
+    number r = v;
+    if (r < 1) { r = 1; }
+    for (int i = 0; i < 24; i++) { r = (r + v / r) / 2; }
+    return r;
+}
+number AyakX() { return Get(PLAYER, FOOT_X); }
+number AyakY() { return Get(PLAYER, FOOT_Y); }
+
+// Sag tik: fareye dogru MIZRAK_BOY uzunlukta cizgi; dusmanlarin icinden gecer, engel keser.
+void KamciMizragi() {
+    if (Time() >= guc_bitis && guc_bitis != 0) {
+        Set(PLAYER, COMBO_REACH, 100);
+        Set(PLAYER, COMBO_SPEED, 100);
+        Set(PLAYER, COMBO_ANGLE, 100);
+        guc_bitis = 0;
+    }
+    if (!Pressed(KEY_MOUSE_RIGHT) || Time() < mizrak_hazir || Get(PLAYER, HEALTH) <= 0 || Get(PLAYER, DASHING) == 1) { return; }
+    number zoom = Get(CAMERA, ZOOM);
+    number fx = MouseX() / zoom + Get(CAMERA, X) - AyakX();
+    number fy = MouseY() / zoom + Get(CAMERA, Y) - AyakY();
+    number boy = Kok(fx * fx + fy * fy);
+    if (boy < 1) { return; }
+    number ex = AyakX() + fx * MIZRAK_BOY / boy;
+    number ey = AyakY() + fy * MIZRAK_BOY / boy;
+    int hasar = int(Get(PLAYER, DAMAGE) * MIZRAK_HASAR / 100);
+    if (hasar < 1) { hasar = 1; }
+    mizrak_hazir = Time() + MIZRAK_BEKLEME;
+    if (HitLine(AyakX(), AyakY(), ex, ey, MIZRAK_EN, hasar) > 0) {
+        guc_bitis = Time() + GUC_SURE;
+        Set(PLAYER, COMBO_REACH, GUC_MENZIL);
+        Set(PLAYER, COMBO_SPEED, GUC_HIZ);
+        Set(PLAYER, COMBO_ANGLE, GUC_ACI);
+    }
+    Particles(PARTICLES_SPARKS, ex, ey, 300);
+}
+
+// Atilma haklari: her atilma bir hak harcar, haklar ATILMA_DOLMA'da teker teker dolar; hak yoksa motor atilmayi baslatmaz.
+void SimsekAtilma() {
+    bool simdi = Get(PLAYER, DASHING) == 1;
+    if (simdi && !atiliyordu) {
+        if (atilma_hak == ATILMA_HAK) { atilma_dolum = Time() + ATILMA_DOLMA; }
+        atilma_hak -= 1;
+        atilma_vurulan_sayi = 0;
+    }
+    atiliyordu = simdi;
+    if (atilma_hak < ATILMA_HAK && Time() >= atilma_dolum) {
+        atilma_hak += 1;
+        if (atilma_hak < ATILMA_HAK) { atilma_dolum = Time() + ATILMA_DOLMA; }
+    }
+    if (atilma_hak > 0) { Set(PLAYER, DASH_READY, 1); } else { Set(PLAYER, DASH_READY, 0); }
+    if (!simdi || ATILMA_HASAR <= 0) { return; }
+    int hasar = int(Get(PLAYER, DAMAGE) * ATILMA_HASAR / 100);
+    if (hasar < 1) { hasar = 1; }
+    foreach (e in enemies) {
+        bool once = false;
+        for (int i = 0; i < atilma_vurulan_sayi; i++) { if (atilma_vurulan[i] == e) { once = true; } }
+        if (!once && atilma_vurulan_sayi < 16 &&
+            Overlap(Get(PLAYER, X) - 6, Get(PLAYER, Y) - 6, Get(PLAYER, WIDTH) + 12, Get(PLAYER, HEIGHT) + 12,
+                    Get(e, X), Get(e, Y), Get(e, WIDTH), Get(e, HEIGHT))) {
+            Damage(e, hasar);
+            atilma_vurulan[atilma_vurulan_sayi] = e;
+            atilma_vurulan_sayi += 1;
+        }
+    }
+}
+
+void KamciDovusu() {
+    KamciMizragi();
+    SimsekAtilma();
+}

@@ -1,0 +1,8 @@
+MAG_ACTION 1
+animation @anim.media
+clip attack
+sound 0 @sound.swish
+hit 1 25
+event 1 0
+sound 1 @sound.impact
+event 3 1

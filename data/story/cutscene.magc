@@ -1,0 +1,17 @@
+// Ara sahne: wait ile olay dizisi tek fonksiyonda, geri cagirma zinciri olmadan okunur.
+// Bekleyen sahne kayda girer; kayit yuklenince kaldigi satirdan devam eder.
+int step;
+object guard;
+
+event GuardScene() {
+    step = 1; Say("BEKCI: DUR! KIMLIK KONTROLU.");
+    wait until !Talking();          // oyuncu diyalogu kapatana kadar bekle
+    step = 2; MoveTo(guard, 400, 300);
+    wait 1000;                      // bir saniye
+    step = 3; Say("BEKCI: GECEBILIRSIN.");
+}
+
+void Start() {
+    guard = Prop(200, 300, 40, 40);
+    After(100, GuardScene);
+}

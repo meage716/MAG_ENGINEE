@@ -1,0 +1,31 @@
+enum ItemId { MEDICINE, BLADE, TOKEN };
+enum MiniId { LOCK };
+object guard;
+object friend;
+object medicine;
+object terminal;
+event Unlocked() { AddItem(TOKEN,1); Say("Kilit açıldı. Bir jeton kazandın."); }
+event GuardDown() { AddItem(TOKEN,3); }
+void Start() {
+    RoomSize(1200,800);RoomWalls();Player(180,220);PlayerAnimation("@anim.media");Follow(CAMERA, PLAYER, 0);
+    Set(PLAYER, MAX_HEALTH, 100);Set(PLAYER, MAX_STAMINA, 100);Set(PLAYER, WEAPON, WEAPON_SWORD);HitFeel(HIT_BALANCED);
+    Item(MEDICINE);ItemName(MEDICINE,"MEDICINE");ItemGroup(MEDICINE,ITEM_CONSUMABLE);
+    Item(BLADE);ItemName(BLADE,"SWORD");Item(TOKEN);ItemName(TOKEN,"TOKEN");AddItem(BLADE,1);
+    medicine=Prop(220,280,30,12);terminal=Prop(260,360,50,16);
+    Prop(500,130,40,350);
+    guard=Enemy(800,250);Set(guard, BOSS_STYLE, BOSS_BRUTE);EnemyAnimation(guard,"@anim.enemy");Patrol(guard,900,550);Guard(guard,280);
+    friend=Enemy(120,180);EnemyAnimation(friend,"@anim.enemy");Follow(friend, PLAYER, 100);
+    MiniGame(LOCK,MINI_LOCK);MiniDifficulty(LOCK,2);MiniTime(LOCK,30000);DebugView(VIEW_BEHAVIOR);
+    Pickup(medicine,MEDICINE,3);
+    MiniTask(terminal,LOCK); On(terminal,ON_DONE,Unlocked);
+    On(guard,ON_DEATH,GuardDown);
+}
+void Game() {
+    PlayerControl();
+    Inventory();
+    if(Pressed(KEY_1) && ItemCount(MEDICINE)>0 && SpendItem(MEDICINE,1)) { Add(PLAYER,HEALTH,35); }
+    if(Pressed(KEY_2) && ItemCount(BLADE)>0) { Set(PLAYER,WEAPON,WEAPON_SWORD); }
+    if(Pressed(KEY_3)) { TradeItem(TOKEN,MEDICINE,1); }
+    UIHint("E eşya/mini oyun  1 iyileş  2 kılıç  3 takas  P çanta");
+    UIText("Sol tık saldır / Space kaçın / WASD yürü");
+}

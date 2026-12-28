@@ -1,0 +1,22 @@
+MAG_DIALOGUE 1
+id|0
+speaker|@character.guard
+script|@script.narrative
+entry|opening
+node|opening|end|Hoş geldin. Arşivde kaybolan bir belgeyi arıyoruz. Bu binada herkesin anlatacağı farklı bir hikâye var; kime güvendiğin, hangi kapıların açılacağını belirleyecek. Acele etmene gerek yok: konuşurken oyun saati durur. Belgeyi bulabilir, güvenimi kazanıp gizli geçidi sorabilir ya da bu işi reddedebilirsin. Seçeneklerin neden açılmadığını F ile incele; bir kararın geleceği nasıl değiştirdiğini zaman araçlarıyla karşılaştır.
+node|accepted|end|Teşekkür ederim. Sağdaki dolapta belgeyi bulabilirsin. Bana getirdiğinde ödülünü alacaksın.
+node|secret|end|Sana güveniyorum. Gizli geçidin yerini öğrendin; biraz sonra haberci gelecek.
+node|finished|end|Belge tamam. Emeğinin karşılığını aldın; aynı ödülü ikinci kez alamazsın.
+choice|opening|accept|Belgeyi aramayı kabul et.|accepted|once|show|all|required
+condition|accept|quest|0|eq|0
+effect|accept|start|0|1
+choice|opening|secret|Gizli geçidi sor. (Güven 20)|secret|once|show|all|required
+condition|secret|value|0|ge|20
+effect|secret|flag|0|1
+effect|secret|after|Messenger|500
+choice|opening|deliver|Belgeyi teslim et.|finished|once|show|all|required
+condition|deliver|quest|0|eq|1
+condition|deliver|item|0|ge|1
+effect|deliver|take|0|1
+effect|deliver|advance|0|1
+choice|opening|leave|Şimdilik ayrıl.|end|repeat|show|all|required

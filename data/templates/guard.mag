@@ -1,0 +1,6 @@
+MAG_TEMPLATE 1
+# Nobetci: hazir dovus yapay zekasi ile oyuncuya saldirir.
+kind enemy
+animation @anim.enemy
+max_health 60
+damage 10

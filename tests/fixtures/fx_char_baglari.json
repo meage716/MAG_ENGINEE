@@ -1,0 +1,15 @@
+{
+  "character_file": "fx_char.aseprite",
+  "frame_indexing": "1-based",
+  "bindings": [
+    {"clip": "vur1_sag", "on_vurus_frame": 2, "effect": "fx_char_efekt/vur1.aseprite", "effect_start_frame": 2,
+     "anchors_px": [[10, 20], [12, 22], [14, 24]], "effect_origin_px": [32, 32], "effect_scale_in_source_pixels": 1,
+     "effect_behind_body": false},
+    {"clip": "vur1_sol", "on_vurus_frame": 2, "effect": "fx_char_efekt/vur1.aseprite", "effect_start_frame": 2,
+     "anchors_px": [[10, 20], [12, 22], [14, 24]], "effect_origin_px": [32, 32], "effect_scale_in_source_pixels": 1,
+     "effect_behind_body": true},
+    {"clip": "vur2_sag", "on_vurus_frame": 1, "effect": "fx_char_efekt/yok.aseprite", "effect_start_frame": 1,
+     "anchors_px": [[0, 0]], "effect_origin_px": [32, 32]},
+    {"clip": "vur1_capraz", "on_vurus_frame": 1}
+  ]
+}

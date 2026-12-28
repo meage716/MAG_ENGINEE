@@ -1,0 +1,6 @@
+MAG_ITEM 1
+name PIL
+group consumable
+icon @icon.battery
+description MINI OYUNLARDAN KAZANILIR - YEDEK ENERJI
+heal 25

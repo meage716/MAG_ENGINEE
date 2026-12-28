@@ -1,0 +1,16 @@
+// MAG_UI 1
+// layout 0 2 380 320 100 12560250
+// title 486FC59F2067656C64696E
+// message 42752070616E656C6920554920616C616EC4B16E64616E2064C3BC7A656E6C65796562696C697273696E2E
+// button 446576616D
+bool PanelAccepted=false;
+bool PanelSound=true;
+int PanelVolume=50;
+void Game(){
+ UIScale(100); UIAccent(12560250);
+ UIPanel(2,380,320);
+ UIText("Hoş geldin");
+ UIText("Bu paneli UI alanından düzenleyebilirsin.");
+ PanelAccepted=UIButton(1,"Devam");
+ UIEnd();
+}

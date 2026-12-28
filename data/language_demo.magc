@@ -1,0 +1,52 @@
+// MAG game language: edit this one file, restart the example.
+enum ItemType { KEY, MEDICINE };
+int pulses = 0;
+object desk;
+object zone;
+bool help = false;
+
+int Reward(int base, int multiplier) {
+    return base * multiplier;
+}
+
+event Pulse() {
+    pulses = pulses + 1;
+    Add(GAME,512, Reward(2, 3));
+}
+
+event UseDesk() {
+    if (ItemCount(KEY) == 0) { AddItem(KEY, 1); Say("YOU FOUND THE OFFICE KEY"); }
+    else { Say("THE DESK IS EMPTY"); }
+}
+
+event EnterZone() {
+    Say("YOU ENTERED THE MARKED AREA");
+}
+
+void Start() {
+    RoomSize(1200, 800);
+    RoomWalls();
+    Player(200, 250);
+    Set(PLAYER, SCALE, 1);
+    Set(PLAYER, WALK_SPEED, 180);
+    Set(PLAYER, RUN_SPEED, 300);
+    Follow(CAMERA, PLAYER, 0);
+    desk = Prop(380, 250, 70, 30);
+    zone = Area(600, 220, 100, 100);
+    On(desk, ON_USE, UseDesk);
+    On(zone, ON_ENTER, EnterZone);
+    Item(KEY);
+    ItemName(KEY, "OFFICE KEY");
+    ItemGroup(KEY, ITEM_KEY);
+    Every(1000, Pulse);
+    UIHint("WASD MOVE  SHIFT RUN  E INTERACT  P INVENTORY  H HELP");
+}
+
+void Game() {
+    PlayerControl();
+    Inventory();
+    if (Pressed(KEY_H)) { help = !help; }
+    if (help) { UIText("THE DESK HIDES A KEY. THE MARKED AREA SAYS HELLO."); }
+    if (pulses >= 3) { UIText("TIMED EVENT: SIX POINTS EACH SECOND"); }
+    else { UIText("WAITING FOR THE THIRD PULSE"); }
+}

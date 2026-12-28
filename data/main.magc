@@ -1,0 +1,45 @@
+// MAG demosu, tamamen oyun dilinde (src/game/main_game.c ile ayni oyun).
+// Odalar, kapilar, alanlar, dusmanlar ve mini oyunlar data/rooms/*.mag icinde;
+// burada yalniz kurallar var. Dosyayi kaydet: Debug derlemede oyun kapanmadan yeni kod calisir.
+
+event ReadDesk()    { Say("ANAHTAR DOLAPTA - CIKIS SAG DUVARDA"); }
+event OpenCabinet() {
+    if (Once(GOT_KEY)) { AddItem(ITEM_OFFICE_KEY, 1); Say("ANAHTARI ALDIN"); }
+    else { Say("DOLAP BOS"); }
+}
+event ExitDoor() {
+    if (Get(GAME, DOOR_OPEN) == 1 || SpendItem(ITEM_OFFICE_KEY, 1)) { Set(GAME, DOOR_OPEN, 1); Go(Self()); }
+    else { Say("KAPI KILITLI - ANAHTAR GEREKIYOR"); }
+}
+event CartGo()        { MoveTo(Find("cart"), 1100, 850); }
+event CartBack()      { MoveTo(Find("cart"), 650, 850); }
+event ServiceSignal() { Set(GAME, SERVICE_CODE, Random(1, 3)); Add(GAME, SERVICE_PULSES, 1); }
+event MiniReward()    { AddItem(ITEM_BATTERY, 1); Say("TAMAMLANDI - BIR PIL KAZANDIN"); }
+event BossDown()      { if (Once(BOSS_DONE)) { AddItem(ITEM_BATTERY, 1); } }
+
+room OFFICE { Every(2000, ServiceSignal); } // oda degisince is kendiliginden biter
+room ARENA  { if (Get(GAME, BOSS_DONE) == 1) { Remove(Find("boss")); } }
+
+void Start() {
+    Set(PLAYER, ANIMATION, ANIM_HERO);
+    Set(PLAYER, MAX_HEALTH, 100); Set(PLAYER, MAX_STAMINA, 100);
+    Set(PLAYER, WEAPON, WEAPON_LONGSWORD);
+    Bind(INPUT_ATTACK, KEY_MOUSE_LEFT);
+    Follow(CAMERA, PLAYER, 0);
+    AddItem(ITEM_BATTERY, 2); AddItem(ITEM_NOTE, 1);
+    Room(ROOM_OFFICE);
+}
+
+void Game() {
+    PlayerControl(); // yuru, kos, saldir, kacin
+    Inventory();     // P ile acilir/kapanir
+    bool arena = Here() == ROOM_ARENA;
+    if (arena) { for (int i = 0; i < 4; i++) { if (Pressed(KEY_1 + i)) { Set(PLAYER, WEAPON, WEAPON_KNIFE + i); } } }
+    if (Here() == ROOM_OFFICE && Inside(Find("service_zone"))) {
+        if (Get(GAME, SERVICE_CODE) == 1) { UIText("SERVIS / EVRAK HATTI"); } else { UIText("SERVIS / TEKNIK HAT"); }
+    }
+    if (arena) { UIHint("SOL TIK SALDIR / SPACE KACIN / 1-4 SILAH / E KAPI / R YENIDEN"); }
+    else { UIHint("WASD YURU / SHIFT KOS / E INCELE / P ENVANTER / R YENIDEN"); }
+    Expect(ItemCount(ITEM_OFFICE_KEY) <= 1, "ANAHTAR EN FAZLA BIR KEZ ALINIR");
+    if (Pressed(KEY_R)) { RestartGame(); }
+}
